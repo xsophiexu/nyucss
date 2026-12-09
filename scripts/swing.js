@@ -13,10 +13,13 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var REACH = 46;      // px around a tassel that counts as near
-  var PUSH = 0.07;     // how much pointer speed turns into swing
-  var SPRING = 0.045;  // pull back to rest
-  var DAMP = 0.9;      // how quickly the swing dies down
-  var MAX = 14;        // degrees either way
+
+  // How each kind swings. The small fan tassel is light and lively; the big
+  // knot on the envelope (data-swing="gentle") is heavy: a slow, soft sway.
+  var FEEL = {
+    lively: { push: 0.07, spring: 0.045, damp: 0.9, max: 14, kick: 3 },
+    gentle: { push: 0.005, spring: 0.01, damp: 0.95, max: 5, kick: 0.12 }
+  };
 
   var items = [];      // { el, angle, speed }
   var running = false;
@@ -24,7 +27,7 @@
 
   function itemFor(el) {
     for (var i = 0; i < items.length; i++) if (items[i].el === el) return items[i];
-    var item = { el: el, angle: 0, speed: 0 };
+    var item = { el: el, angle: 0, speed: 0, feel: FEEL[el.getAttribute('data-swing')] || FEEL.lively };
     items.push(item);
     return item;
   }
@@ -33,8 +36,13 @@
     var moving = false;
     items.forEach(function (item) {
       if (!item.el.isConnected) return;
-      item.speed = (item.speed - item.angle * SPRING) * DAMP;
-      item.angle = Math.max(-MAX, Math.min(MAX, item.angle + item.speed));
+      var f = item.feel;
+      item.speed = (item.speed - item.angle * f.spring) * f.damp;
+      item.angle += item.speed;
+      if (Math.abs(item.angle) > f.max) {   // stop at the limit rather than pushing against it
+        item.angle = Math.sign(item.angle) * f.max;
+        item.speed = 0;
+      }
       if (Math.abs(item.angle) < 0.02 && Math.abs(item.speed) < 0.02) {
         item.angle = 0;
         item.speed = 0;
@@ -63,7 +71,9 @@
       if (!near) continue;
       var item = itemFor(swings[i]);
       // Pushing it to the right swings the bottom right: a negative turn about the top.
-      item.speed += -dx * PUSH;
+      // Each nudge is capped, so a quick flick of the mouse can't throw it about.
+      var f = item.feel;
+      item.speed += Math.max(-f.kick, Math.min(f.kick, -dx * f.push));
       if (!running) { running = true; requestAnimationFrame(step); }
     }
   }, { passive: true });
