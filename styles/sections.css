@@ -104,18 +104,30 @@ a.print:focus-visible {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  gap: 0.5em;
   min-height: var(--tap-min);
   font-family: var(--font-type);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
+  color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: var(--color-rule);
-  text-underline-offset: 0.35em;
-  transition: text-decoration-color var(--dur-fast);
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, var(--color-brand) 70%, transparent);
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color var(--dur-fast), color var(--dur-fast);
 }
 
-.text-link:hover {
+.text-link span[aria-hidden] {
+  color: var(--color-brand);
+  transition: translate var(--dur-fast);
+}
+
+.nyucss .text-link:hover {
+  color: var(--color-brand);
   text-decoration-color: var(--color-brand);
+}
+
+.text-link:hover span[aria-hidden] {
+  translate: 0.2em 0;
 }
 
 .text-link:focus-visible {
@@ -265,11 +277,15 @@ a.print:focus-visible {
 /* ---- About: one wide typed sheet, heading left and words right ---- */
 
 .about__sheet {
-  padding: clamp(1.75rem, 5cqi, 4rem);
+  padding: clamp(2.5rem, 7cqi, 5.5rem) clamp(1.75rem, 5cqi, 4rem) clamp(3rem, 9cqi, 7rem);
   background-color: var(--color-surface);
   background-image: radial-gradient(rgb(120 90 60 / 0.06) 1px, transparent 1.3px);
   background-size: 7px 7px;
   box-shadow: var(--shadow-sheet);
+}
+
+.about {
+  padding-bottom: calc(var(--section-gap) * 1.5);
 }
 
 .about__sheet--wide {
@@ -353,11 +369,10 @@ a.print:focus-visible {
 .team__name {
   margin: var(--space-4) 0 0;
   text-align: center;
-  font-family: var(--font-type);
-  font-size: var(--text-xs);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
   font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  line-height: 1.1;
 }
 
 /* Narrow: a row you swipe through, one and a bit cards showing. */
