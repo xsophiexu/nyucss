@@ -293,7 +293,7 @@
    pleats together on the pin, another click opens them again. */
 .mail__fan {
   position: absolute;
-  left: calc(-4.5 * var(--u));
+  left: calc(-18 * var(--u));
   top: calc(499.2 * var(--u));
   z-index: 7;
   width: calc(207 * var(--u));
@@ -438,6 +438,11 @@
 
 .hero.is-open .mail__note {
   opacity: 0;
+}
+
+/* Closing: it comes back only once the envelope is sealed again. */
+.hero.is-closing .mail__note {
+  transition-delay: 1.3s;
 }
 
 .mail__note-text {
