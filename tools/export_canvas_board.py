@@ -23,14 +23,14 @@ OUT = ROOT / "dist" / "canvas"
 # One board per page, look and width. Heights are the page's measured height
 # at that width, so each board shows the whole page.
 BOARDS = [
-    {"file": "Site-Desk.dc.html", "page": "index.html", "look": "desk", "width": 1280, "height": 4049},
-    {"file": "Site-Desk-phone.dc.html", "page": "index.html", "look": "desk", "width": 390, "height": 4885},
-    {"file": "Site-Scrapbook.dc.html", "page": "index.html", "look": "headline", "width": 1280, "height": 3903},
-    {"file": "Site-Scrapbook-phone.dc.html", "page": "index.html", "look": "headline", "width": 390, "height": 4825},
-    {"file": "Site-Stamps.dc.html", "page": "index.html", "look": "stamps", "width": 1280, "height": 3518},
-    {"file": "Site-Stamps-phone.dc.html", "page": "index.html", "look": "stamps", "width": 390, "height": 4724},
-    {"file": "Site-Letter.dc.html", "page": "index.html", "look": "letter", "width": 1280, "height": 3008},
-    {"file": "Site-Letter-phone.dc.html", "page": "index.html", "look": "letter", "width": 390, "height": 4157},
+    {"file": "Site-Desk.dc.html", "page": "index.html", "look": "desk", "width": 1280, "height": 3996},
+    {"file": "Site-Desk-phone.dc.html", "page": "index.html", "look": "desk", "width": 390, "height": 4621},
+    {"file": "Site-Scrapbook.dc.html", "page": "index.html", "look": "headline", "width": 1280, "height": 3850},
+    {"file": "Site-Scrapbook-phone.dc.html", "page": "index.html", "look": "headline", "width": 390, "height": 4562},
+    {"file": "Site-Stamps.dc.html", "page": "index.html", "look": "stamps", "width": 1280, "height": 3465},
+    {"file": "Site-Stamps-phone.dc.html", "page": "index.html", "look": "stamps", "width": 390, "height": 4460},
+    {"file": "Site-Letter.dc.html", "page": "index.html", "look": "letter", "width": 1280, "height": 2934},
+    {"file": "Site-Letter-phone.dc.html", "page": "index.html", "look": "letter", "width": 390, "height": 3850},
     {"file": "Site-Events.dc.html", "page": "events.html", "look": "desk", "width": 1280, "height": 3339},
     {"file": "Site-Events-phone.dc.html", "page": "events.html", "look": "desk", "width": 390, "height": 3723},
     {"file": "Site-Eboard.dc.html", "page": "eboard.html", "look": "desk", "width": 1280, "height": 2361},

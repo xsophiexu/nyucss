@@ -404,6 +404,44 @@ a.print:focus-visible {
 
 .sponsors {
   padding-top: 0;
+  padding-bottom: var(--space-10); /* sits close to the footer */
+}
+
+/* When the logos do not fit on one line they drift past slowly. */
+.sponsors__window {
+  overflow: hidden;
+}
+
+.sponsors__window:has(.is-moving) {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.sponsors__list.is-moving {
+  --sponsor-gap: clamp(1.75rem, 3.6cqi, 2.75rem);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  column-gap: var(--sponsor-gap);
+  animation: sponsors-drift 45s linear infinite;
+}
+
+.sponsors__window:hover .is-moving {
+  animation-play-state: paused;
+}
+
+@keyframes sponsors-drift {
+  to { translate: calc(-50% - var(--sponsor-gap) / 2) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsors__window {
+    overflow-x: auto;
+  }
+
+  .sponsors__list.is-moving {
+    animation: none;
+  }
 }
 
 .sponsors__title {
