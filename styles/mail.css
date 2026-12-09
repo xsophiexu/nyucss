@@ -206,7 +206,7 @@
 
 .tassel,
 .tassel__swing {
-  transform-origin: 40% 3.8%; /* the bead it hangs from (12 of 316 down the drawing) */
+  transform-origin: 40% 4.14%; /* the bead it hangs from */
 }
 
 .tassel {
@@ -243,10 +243,9 @@
 .tassel__weave { fill: none; stroke: var(--red-thread); }
 .tassel__bead { fill: var(--gold-450); }
 .tassel__bead--top { stroke: var(--gold-700); }
-/* The tassel under the knot: a gold cap like the fan tassel's, and long slim
-   strands running from the knot's red into the fan tassel's darker red. */
-.tassel__cap { fill: var(--gold-450); stroke: var(--gold-700); stroke-linejoin: round; }
-.tassel__band { fill: none; stroke: var(--gold-700); }
+/* The tassel under the knot: strands running from the knot's red into the fan
+   tassel's darker red. */
+.tassel__cap { fill: var(--red-signal); }
 .tassel__strand { fill: none; stroke: url(#tassel-fade); }
 
 /* ---- Loose pieces around the envelope ---- */
@@ -254,11 +253,11 @@
 /* 1959 ink stamp. Drifts down to sit under the envelope's top-right corner. */
 .mail__inkstamp {
   position: absolute;
-  left: calc(419 * var(--u));
-  top: calc(64 * var(--u));
+  left: calc(425 * var(--u));
+  top: calc(70 * var(--u));
   z-index: 1;
-  width: calc(150 * var(--u));
-  height: calc(150 * var(--u));
+  width: calc(138 * var(--u)); /* the press swells it back to its old 150 */
+  height: calc(138 * var(--u));
   opacity: 0.8;
   mix-blend-mode: multiply;
   transform: rotate(10deg);
@@ -327,7 +326,7 @@
 
 .mail__fan {
   --fold: -60.8deg; /* folds in on itself to the left: the leftmost pleat stays put */
-  --dur-fold: 0.5s;  /* the fold in; scripts/fan.js opens it again right after */
+  --dur-fold: 0.5s;  /* the fold in; scripts/fan.js opens it again after a short rest */
   transition:
     transform var(--dur-drift) var(--ease-calm) 0.15s,
     translate var(--dur-base) var(--ease-calm);
@@ -401,11 +400,10 @@
 
 /* Folded: the pleats swing in close together; the guard, washer and red at
    the pin fade in as they arrive, and the gold edge lines fade out. */
-/* Gathering speed into the fold and leaving it at speed, so there is no
-   moment where it sits folded; it opens out with the usual settle. */
+/* It closes, rests folded for a moment (scripts/fan.js), then opens out. */
 .mail__fan.is-folded .fan__pleat {
   transform: rotate(calc(var(--fold) + var(--a) * 0.035));
-  transition: transform var(--dur-fold) cubic-bezier(0.45, 0, 0.85, 0.5);
+  transition: transform var(--dur-fold) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .mail__fan.is-folded .fan__rib--edge {

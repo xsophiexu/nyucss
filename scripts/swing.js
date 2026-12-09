@@ -87,7 +87,7 @@
     if (seal.animate) {
       seal.animate([
         { scale: '1', translate: '0 0' },
-        { scale: '1.1', translate: '0 -8px', offset: 0.35 },
+        { scale: '1.2', translate: '0 -8px', offset: 0.35 }, // as big as it was at 150 * 1.1
         { scale: '0.95', translate: '0 0', offset: 0.55 },
         { scale: '1', translate: '0 0' }
       ], { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
