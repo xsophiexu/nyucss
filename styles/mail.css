@@ -358,8 +358,8 @@
 .fan__body { fill: var(--color-brand); }
 /* The gold guard rides on the last pleat, so it swings into place with the
    fold and grows in as it goes; at the foot it widens into the red and meets a
-   small pin. Drawn twice so it outlines as one piece: outline, then fill. */
-.fan__guard-line :is(path, circle) { fill: var(--gold-450); stroke: var(--gold-700); stroke-width: 0.7; stroke-linejoin: round; }
+   small pin. Plain gold, no outline, like the gold on the open fan. */
+.fan__guard-line :is(path, circle) { fill: var(--gold-450); stroke: none; }
 .fan__guard-fill :is(path, circle) { fill: var(--gold-450); stroke: none; }
 .fan__guard { opacity: 0; transition: opacity 0.3s ease-out; }
 .fan__pin { transition: opacity 0.3s ease-out; }
