@@ -93,6 +93,35 @@
   }
 }
 
+/* The two videos rise clear of the envelope, so they come in front of its
+   top edge as soon as they are out of the pocket, not at the very end. */
+.hero.is-open:not(.is-closing) :is(.event-card--landscape, .event-card--portrait) {
+  animation-name: card-rise-clear;
+}
+
+@keyframes card-rise-clear {
+  0% {
+    z-index: 2;
+    opacity: 0;
+    transform: var(--card-in);
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.2, 1);
+  }
+  6% {
+    opacity: 1;
+  }
+  37% {
+    z-index: 2;
+  }
+  38% {
+    z-index: 8;
+  }
+  100% {
+    z-index: 8;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .event-card--landscape {
   --x: 68; --y: -180; --w: 344; --h: 238;
   --tilt: -4deg;
