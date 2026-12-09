@@ -47,7 +47,7 @@
 
 /* Tucking back in: the opening path, backwards, poster first. */
 .hero.is-closing .event-card {
-  animation: card-sink 0.8s calc(0.5s - var(--card-delay, 0s)) both;
+  animation: card-sink 0.6s calc(0.44s - var(--card-delay, 0s)) both;
 }
 
 @keyframes card-sink {
@@ -55,14 +55,12 @@
     z-index: 8;
     opacity: 1;
     transform: none;
-    animation-timing-function: var(--ease-rise-in);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.5);
   }
-  55% {
+  40% {
     z-index: 8;
-    transform: var(--card-mouth);
-    animation-timing-function: var(--ease-rise-out);
   }
-  56% {
+  41% {
     z-index: 2;
   }
   100% {
@@ -73,18 +71,17 @@
 }
 
 /* The cards stay behind the envelope's front until they have left it, and
-   only then come forward. */
+   only then come forward. They wait out of sight while the envelope drops,
+   then rise in one unbroken movement (no stop at the mouth). */
 @keyframes card-rise {
   0% {
     z-index: 2;
-    opacity: 1;
+    opacity: 0;
     transform: var(--card-in);
-    animation-timing-function: var(--ease-rise-in);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
   }
-  36% {
-    z-index: 2;
-    transform: var(--card-mouth);
-    animation-timing-function: var(--ease-rise-out);
+  6% {
+    opacity: 1;
   }
   99% {
     z-index: 2;
@@ -109,7 +106,7 @@
   --tilt: 5deg;
   --card-in: translate(calc(-206 * var(--u)), calc(339 * var(--u))) scale(0.42);
   --card-mouth: translate(calc(-129 * var(--u)), calc(215 * var(--u))) scale(0.5) rotate(2.75deg);
-  --card-delay: 0.4s;
+  --card-delay: 0.37s;
 }
 
 .event-card--poster {
@@ -117,7 +114,7 @@
   --tilt: -5deg;
   --card-in: translate(calc(-1 * var(--u)), calc(94 * var(--u))) scale(0.42);
   --card-mouth: translate(calc(-22 * var(--u)), calc(1 * var(--u))) scale(0.5) rotate(-0.75deg);
-  --card-delay: 0.5s;
+  --card-delay: 0.44s;
 }
 
 /* Cream print border. */

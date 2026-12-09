@@ -12,7 +12,9 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  transition: transform var(--dur-glide) var(--ease-calm);
+  /* Front-loaded, so the envelope has mostly settled by the time the cards
+     come out of it: no moment where they ride down inside it. */
+  transition: transform 0.55s cubic-bezier(0.2, 0.6, 0.3, 1);
 }
 
 .hero:not(.is-open) .mail__glide:has(.envelope__open:hover) {
@@ -29,11 +31,11 @@
 
 /* Closing runs the opening backwards: the cards sink in first, then the
    envelope rises and the flap folds shut. (scripts/mail.js times it.) */
-.hero.is-closing .mail__glide { transition-delay: 0.55s; }
-.hero.is-closing .envelope__flap { transition-delay: 0.95s; }
-.hero.is-closing .envelope__flap-layer { transition-delay: 1.2s; }
-.hero.is-closing .envelope__flap-face { transition-delay: 1.2s; }
-.hero.is-closing .seal { transition-delay: 1.35s; }
+.hero.is-closing .mail__glide { transition-delay: 0.62s; }
+.hero.is-closing .envelope__flap { transition-delay: 0.7s; }
+.hero.is-closing .envelope__flap-layer { transition-delay: 0.95s; }
+.hero.is-closing .envelope__flap-face { transition-delay: 0.95s; }
+.hero.is-closing .seal { transition-delay: 1.1s; }
 
 /* Back, front, flap, seal and the button share one rectangle. */
 .envelope__layer {
@@ -339,9 +341,10 @@
     opacity 0s linear 0s;
 }
 
-/* The folded fan: the gold guard stick on top, the red pleats showing along
-   its side. Hidden while the fan is open. */
-.fan__closed {
+/* The folded fan (design A3): the pleats close up tight, the gold arc still
+   crossing where it sits on the open fan, a slim gold guard down the right,
+   red filled out near the pin and a small washer. Hidden while open. */
+.fan__fold {
   transform-box: view-box;
   transform-origin: 50px 92px;
   transform: rotate(var(--fold));
@@ -349,10 +352,13 @@
   transition: opacity 0.12s linear;
 }
 
-.fan__side { fill: var(--color-brand); stroke: var(--red-brand-dark); stroke-width: 0.4; stroke-linejoin: round; }
-.fan__guard { fill: var(--color-gold); stroke: var(--gold-700); }
-.fan__guard-line { fill: none; stroke: var(--gold-700); opacity: 0.55; }
-.fan__guard-blossom { color: var(--color-brand); }
+.fan__body { fill: var(--color-brand); }
+.fan__guard { fill: var(--gold-450); stroke: var(--gold-700); stroke-linejoin: round; }
+.fan__washer { fill: var(--color-gold); stroke: var(--gold-700); stroke-width: 0.4; }
+
+.fan__rib--edge {
+  transition: opacity 0.2s linear;
+}
 
 /* A small tassel hangs from the pin. */
 .fan__tassel {
@@ -380,18 +386,20 @@
   transition: opacity var(--dur-fast) ease;
 }
 
-/* Folded: every pleat swings in under the guard, which then takes over. */
+/* Folded: the pleats swing in close together; the guard, washer and red at
+   the pin fade in as they arrive, and the gold edge lines fade out. */
 .mail__fan[aria-pressed='true'] .fan__pleat {
-  transform: rotate(calc(var(--fold) + var(--a) * 0.03));
-  opacity: 0;
-  transition:
-    transform var(--dur-glide) var(--ease-settle),
-    opacity 0.12s linear 0.55s;
+  transform: rotate(calc(var(--fold) + var(--a) * 0.035));
 }
 
-.mail__fan[aria-pressed='true'] .fan__closed {
+.mail__fan[aria-pressed='true'] .fan__rib--edge {
+  opacity: 0;
+  transition-delay: 0.45s;
+}
+
+.mail__fan[aria-pressed='true'] .fan__fold {
   opacity: 1;
-  transition: opacity 0.15s linear 0.5s;
+  transition: opacity 0.2s linear 0.5s;
 }
 
 .mail__fan[aria-pressed='true'] .fan__blossom {

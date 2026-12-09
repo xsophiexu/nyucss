@@ -193,6 +193,7 @@
 .postcard:hover .postcard__pointer path,
 .postcard:focus-within .postcard__pointer path {
   stroke-dashoffset: 0;
+  stroke: var(--color-brand);
   transition-delay: 0s;
 }
 

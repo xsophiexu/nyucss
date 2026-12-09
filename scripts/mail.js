@@ -16,7 +16,7 @@
   var PAUSE_LABEL = 'Pause video';
   var OPEN_LABEL = 'Open the envelope to see recent events and tickets';
   var CLOSE_LABEL = 'Close the envelope';
-  var CLOSE_MS = 1700; /* how long the tuck-in takes, see .is-closing in CSS */
+  var CLOSE_MS = 1400; /* how long the tuck-in takes, see .is-closing in CSS */
 
   /* Pages of this site open side by side should not play over each other. */
   var pageId = Math.random().toString(36).slice(2);

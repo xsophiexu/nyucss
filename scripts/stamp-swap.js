@@ -1,7 +1,9 @@
 /* Stamps you can move. Click a stamp and it is pressed into the PLACE STAMP
    box on the postcard, at the club stamp's size; whichever stamp was there
-   takes the clicked stamp's old spot. Click the stamp in the box to peel it
-   off again: it goes back to its own spot, or to whichever spot is free. On
+   goes down to the loose stamps at the bottom. Click the stamp in the box to
+   peel it off again: it goes to a free spot at the bottom, or, if both are
+   taken, sits off to the side of the box where the club stamp starts. That
+   stamp comes down to the bottom as soon as another one is stamped. On
    phones, where the box is hidden, the club stamp's own corner is the box.
 
    Each stamp stays where it is in the page and is moved with the translate,
@@ -67,6 +69,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-stamp]'), function (el) {
       stamps[el.getAttribute('data-stamp')] = el;
       clear(el);
+      el.style.transition = 'none';
+      el.style.transform = 'none'; // measure without the hover lift
     });
     if (!stamps.panda) return null;
 
@@ -86,6 +90,11 @@
     var spots = {};
     Object.keys(info).forEach(function (name) {
       spots['home:' + name] = { c: info[name].c, h: info[name].h, angle: info[name].angle };
+    });
+
+    Object.keys(stamps).forEach(function (name) {
+      stamps[name].style.transform = '';
+      stamps[name].style.transition = '';
     });
 
     var slot = document.querySelector('[data-stamp-slot]');
@@ -151,17 +160,27 @@
     anim.onfinish = anim.oncancel = function () { el.classList.remove('is-flying'); };
   }
 
-  /* Where a stamp peeled off the box goes: its own spot if free, else any. */
-  function freeHome(name) {
+  var OFF = 'home:panda'; // beside the box, where the club stamp starts
+
+  /* A free spot at the bottom (its own first), or null. */
+  function freeBottom(name) {
     var taken = {};
     Object.keys(state.place).forEach(function (other) {
       if (other !== name) taken[state.place[other]] = true;
     });
-    if (!taken['home:' + name]) return 'home:' + name;
-    var free = Object.keys(state.spots).filter(function (spot) {
-      return spot !== 'slot' && !taken[spot];
+    var bottom = Object.keys(state.spots).filter(function (spot) {
+      return spot !== 'slot' && spot !== OFF && !taken[spot];
     });
-    return free[0] || 'home:' + name;
+    if (bottom.indexOf('home:' + name) !== -1) return 'home:' + name;
+    return bottom[0] || null;
+  }
+
+  function stampAt(spot, except) {
+    var found = null;
+    Object.keys(state.place).forEach(function (other) {
+      if (other !== except && state.place[other] === spot) found = other;
+    });
+    return found;
   }
 
   function press(name) {
@@ -207,15 +226,19 @@
     var from = state.place[name];
     if (from === 'slot') {
       if (!state.slotShown) { press(name); return; }
-      fly(name, freeHome(name), true);
+      fly(name, freeBottom(name) || OFF, true);
       return;
     }
-    var occupant = null;
-    Object.keys(state.place).forEach(function (other) {
-      if (other !== name && state.place[other] === 'slot') occupant = other;
-    });
+    var occupant = stampAt('slot', name);
+    var off = state.slotShown ? stampAt(OFF, name) : null;
     fly(name, 'slot', true);
-    if (occupant) fly(occupant, from, false);
+    // Whatever leaves the box, or was sitting off beside it, comes down to
+    // the bottom: to the spot just freed, or to any free one.
+    [occupant, off].forEach(function (other) {
+      if (!other) return;
+      var to = from !== OFF && from !== 'slot' && !stampAt(from, other) ? from : freeBottom(other);
+      fly(other, to || OFF, false);
+    });
   });
 
   var timer = null;
