@@ -325,7 +325,7 @@
 }
 
 .mail__fan {
-  --fold: -60.8deg; /* folds in on itself to the left: the leftmost pleat stays put */
+  --fold: -46deg; /* folds in toward the left, landing a little short of the leftmost pleat */
   --dur-fold: 0.5s;  /* the fold in; scripts/fan.js opens it again after a short rest */
   transition:
     transform var(--dur-drift) var(--ease-calm) 0.15s,

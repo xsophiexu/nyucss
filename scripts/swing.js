@@ -87,10 +87,11 @@
     if (seal.animate) {
       seal.animate([
         { scale: '1', translate: '0 0' },
-        { scale: '1.2', translate: '0 -8px', offset: 0.35 }, // as big as it was at 150 * 1.1
-        { scale: '0.95', translate: '0 0', offset: 0.55 },
+        { scale: '1.32', translate: '0 -10px', offset: 0.33 },  // lifted well up
+        { scale: '0.9', translate: '0 0', offset: 0.58 },       // pressed down, a touch small
+        { scale: '1.03', translate: '0 0', offset: 0.78 },      // a small bounce back
         { scale: '1', translate: '0 0' }
-      ], { duration: 650, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+      ], { duration: 800, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
     }
   });
 })();
