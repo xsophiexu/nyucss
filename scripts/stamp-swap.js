@@ -158,37 +158,6 @@
       { translate: to.translate, rotate: to.rotate, scale: to.scale }
     ], { duration: lift ? 720 : 620, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
     anim.onfinish = anim.oncancel = function () { el.classList.remove('is-flying'); };
-    if (lift && spotName === 'slot') fold(el, anim);
-  }
-
-  /* Laid on like a real stamp: its left edge is stuck down first and lies
-     flat on the card, the rest bent up off the page along a crease; then the
-     rest folds down onto the card. A flat copy clipped to the edge strip
-     rides along with it and is removed when it lands. */
-  var CREASE = 26; // percent of the width
-  function fold(el, flight) {
-    var edge = el.cloneNode(true);
-    edge.removeAttribute('id');
-    edge.removeAttribute('data-stamp');
-    edge.classList.add('is-flying');
-    edge.setAttribute('aria-hidden', 'true');
-    edge.style.pointerEvents = 'none';
-    edge.style.clipPath = 'inset(-10% ' + (100 - CREASE) + '% -10% -10%)';
-    el.parentNode.insertBefore(edge, el.nextSibling);
-    edge.animate(flight.effect.getKeyframes(), { duration: 720, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
-    el.style.clipPath = 'inset(-10% -10% -10% ' + CREASE + '%)';
-    var origin = CREASE + '% 50%';
-    var bend = el.animate([
-      { transform: 'perspective(500px) rotateY(0deg)', transformOrigin: origin, easing: 'cubic-bezier(0.2, 0.6, 0.3, 1)' },
-      { transform: 'perspective(500px) rotateY(-60deg)', transformOrigin: origin, offset: 0.4 },
-      { transform: 'perspective(500px) rotateY(-54deg)', transformOrigin: origin, offset: 0.64, easing: 'cubic-bezier(0.55, 0, 0.8, 0.3)' },
-      { transform: 'perspective(500px) rotateY(5deg)', transformOrigin: origin, offset: 0.9, easing: 'ease-out' },
-      { transform: 'perspective(500px) rotateY(0deg)', transformOrigin: origin }
-    ], { duration: 860, easing: 'linear' });
-    bend.onfinish = bend.oncancel = function () {
-      el.style.clipPath = '';
-      if (edge.parentNode) edge.parentNode.removeChild(edge);
-    };
   }
 
   var OFF = 'home:panda'; // beside the box, where the club stamp starts
