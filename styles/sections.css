@@ -257,18 +257,25 @@ a.print:focus-visible {
   }
 }
 
-/* ---- About: a typed sheet with a photo taped to it ---- */
+/* ---- About: a typed sheet ---- */
 
 .about__sheet {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  align-items: center;
-  gap: clamp(2rem, 5cqi, 4rem);
+  max-width: 46rem;
+  margin-inline: auto;
   padding: clamp(1.5rem, 5cqi, 4rem);
   background-color: var(--color-surface);
   background-image: radial-gradient(rgb(120 90 60 / 0.06) 1px, transparent 1.3px);
   background-size: 7px 7px;
   box-shadow: var(--shadow-sheet);
+}
+
+/* With a photo taped beside the words (the About page). */
+.about__sheet--photo {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(2rem, 5cqi, 4rem);
+  max-width: none;
 }
 
 .about .section-head {
@@ -278,7 +285,7 @@ a.print:focus-visible {
 }
 
 .about__text {
-  max-width: 32rem;
+  max-width: 34rem;
   margin: 0 0 var(--space-4);
   font-family: var(--font-type);
   font-size: var(--text-sm);
@@ -290,7 +297,7 @@ a.print:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-8);
-  margin: var(--space-6) 0 0;
+  margin: var(--space-6) 0 var(--space-3);
   padding: var(--space-5) 0 0;
   border-top: 1px solid var(--color-rule);
   list-style: none;
@@ -324,23 +331,8 @@ a.print:focus-visible {
   color: var(--color-text-soft);
 }
 
-.snapshots {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 3cqi, 2.5rem);
-  max-width: 52rem;
-  margin: calc(var(--space-10) * -1) auto 0; /* tucked under the sheet's edge */
-  padding: 0 var(--space-6);
-  list-style: none;
-}
-
-.snapshots .print { --print-border: 0.375rem; }
-.snapshots .print:nth-child(1) { --tilt: -3deg; }
-.snapshots .print:nth-child(2) { --tilt: 1.5deg; translate: 0 0.75rem; }
-.snapshots .print:nth-child(3) { --tilt: -1.5deg; }
-
 @container page (max-width: 54rem) {
-  .about__sheet {
+  .about__sheet--photo {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -348,11 +340,71 @@ a.print:focus-visible {
     max-width: 26rem;
     justify-self: center;
   }
+}
 
-  .snapshots {
-    margin-top: var(--space-8);
-    padding: 0;
+/* ---- Small prints in a row or a wall ---- */
+
+.snapshots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3cqi, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.snapshots .print { --print-border: 0.375rem; }
+.snapshots .print:nth-child(3n + 1) { --tilt: -2.5deg; }
+.snapshots .print:nth-child(3n + 2) { --tilt: 1.5deg; translate: 0 0.75rem; }
+.snapshots .print:nth-child(3n) { --tilt: -1deg; }
+
+.snapshots--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 26rem;
+  margin-top: var(--space-6);
+}
+
+.snapshots--wall {
+  max-width: 60rem;
+  margin-inline: auto;
+  row-gap: var(--space-10);
+}
+
+@container page (max-width: 44rem) {
+  .snapshots--wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* ---- A paper button and the line it sits on under a section ---- */
+
+.button-paper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: var(--tap-min);
+  padding-inline: var(--space-5);
+  border: 1px solid var(--color-ink);
+  background: var(--color-surface);
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.nyucss .button-paper:hover {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.button-paper:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.section__more {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-10) 0 0;
 }
 
 /* ---- E-Board: one print per team ---- */
@@ -372,20 +424,13 @@ a.print:focus-visible {
 .team:nth-child(even) .team__photo { --tilt: 1.2deg; }
 
 .team__name {
-  margin: var(--space-5) 0 var(--space-1);
+  margin: var(--space-4) 0 0;
+  text-align: center;
   font-family: var(--font-type);
   font-size: var(--text-xs);
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.team__people {
-  margin: 0;
-  font-family: var(--font-type);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-text-soft);
 }
 
 /* Narrow: a row you swipe through, one and a bit cards showing. */

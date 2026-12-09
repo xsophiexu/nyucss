@@ -24,13 +24,13 @@
   --scene-width: min(100cqw - 2 * var(--gutter), 40rem);
   --u: calc(var(--scene-width) / 640);
   --pc: 0.0625rem;
-  --postcard-tilt: -1deg;
+  --postcard-tilt: 0deg; /* straight when it fills the screen */
   --postcard-open-shift: 0px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-6) var(--gutter) calc(96 * var(--pc)); /* room for the loose stamps */
+  padding: var(--space-6) var(--gutter) calc(84 * var(--pc)); /* room for the loose stamps */
 }
 
 .hero__postcard {
@@ -72,14 +72,14 @@
 }
 
 .hero__stamp--blossom {
-  left: calc(80 * var(--pc));
+  left: calc(100% - 150 * var(--pc));
   bottom: calc(-56 * var(--pc));
   z-index: 3;
   rotate: -12deg;
 }
 
 .hero__stamp--lantern {
-  left: calc(130 * var(--pc));
+  left: calc(100% - 100 * var(--pc));
   bottom: calc(-76 * var(--pc));
   z-index: 2;
   rotate: 6deg;
@@ -97,13 +97,13 @@
 
 .hero__coin--large {
   --coin-size: calc(34 * var(--pc));
-  left: 70%;
+  left: 8%;
   top: calc(100% + 10 * var(--pc));
 }
 
 .hero__coin--small {
   --coin-size: calc(26 * var(--pc));
-  left: calc(70% + 34 * var(--pc));
+  left: calc(8% + 34 * var(--pc));
   top: calc(100% + 38 * var(--pc));
 }
 
@@ -140,6 +140,9 @@
     grid-row: 1;
     width: auto;
   }
+
+  .hero__stamp--blossom { left: calc(80 * var(--pc)); }
+  .hero__stamp--lantern { left: calc(130 * var(--pc)); }
 
   .hero__coin--large {
     left: calc(415 * var(--pc));

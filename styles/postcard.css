@@ -210,9 +210,9 @@
 @container stage (max-width: 41.5rem) {
   .postcard {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: calc(18 * var(--pc));
+    row-gap: calc(10 * var(--pc));
     min-height: 0;
-    padding: calc(28 * var(--pc)) calc(24 * var(--pc)) calc(22 * var(--pc));
+    padding: calc(28 * var(--pc)) calc(24 * var(--pc)) calc(26 * var(--pc));
   }
 
   .postcard__title {
@@ -227,11 +227,29 @@
     display: none;
   }
 
+  /* The form's own ruled lines are enough: no divider above them. */
   .postcard__address {
     border-left: 0;
-    border-top: 1px solid var(--color-rule);
     padding-left: 0;
-    padding-top: calc(6 * var(--pc));
+  }
+
+  .signup__actions {
+    margin-top: calc(20 * var(--pc));
+  }
+
+  .signup__send {
+    justify-content: center;
+    width: 100%;
+    min-height: var(--tap-min);
+  }
+
+  .signup__messages {
+    min-height: 0;
+  }
+
+  .signup__message:first-child,
+  .signup__messages > :not(:empty) {
+    margin-top: calc(2 * var(--pc));
   }
 
   .postage {

@@ -98,4 +98,13 @@
     var box = boxOf(event.target);
     if (box) showState(box, false);
   }, true);
+
+  /* Something else may redraw the markup and drop our classes (the design
+     canvas does). While a video is running, put its state back. */
+  document.addEventListener('timeupdate', function (event) {
+    var box = boxOf(event.target);
+    if (!box || event.target.paused) return;
+    if (!box.classList.contains('has-started')) box.classList.add('has-started');
+    if (!box.classList.contains('is-playing')) showState(box, true);
+  }, true);
 })();

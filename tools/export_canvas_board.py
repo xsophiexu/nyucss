@@ -1,7 +1,7 @@
-"""Export the homepage as boards for the design canvas.
+"""Export the site's pages as boards for the design canvas.
 
 The canvas shows `.dc.html` boards, each one self-contained. This script takes
-the real site (index.html, styles/, scripts/) and writes it out as boards, so
+the built pages (run tools/build_site.py first), styles/ and scripts/ and writes it out as boards, so
 the canvas always shows the code that is in the repo rather than a redrawing.
 
     python tools/export_canvas_board.py
@@ -20,16 +20,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist" / "canvas"
 
-# One board per look and width. Heights are the page's measured height at
-# that width, so each board shows the whole page.
+# One board per page, look and width. Heights are the page's measured height
+# at that width, so each board shows the whole page.
 BOARDS = [
-    {"file": "Site-Desk.dc.html", "look": "desk", "width": 1280, "height": 4334},
-    {"file": "Site-Desk-phone.dc.html", "look": "desk", "width": 390, "height": 5258},
-    {"file": "Site-Ledger.dc.html", "look": "ledger", "width": 1280, "height": 4690},
-    {"file": "Site-Ledger-phone.dc.html", "look": "ledger", "width": 390, "height": 5360},
-    {"file": "Site-Red.dc.html", "look": "red", "width": 1280, "height": 4438},
-    {"file": "Site-Red-phone.dc.html", "look": "red", "width": 390, "height": 5314},
+    {"file": "Site-Desk.dc.html", "page": "index.html", "look": "desk", "width": 1280, "height": 4323},
+    {"file": "Site-Desk-phone.dc.html", "page": "index.html", "look": "desk", "width": 390, "height": 4947},
+    {"file": "Site-Scrapbook.dc.html", "page": "index.html", "look": "scrapbook", "width": 1280, "height": 3886},
+    {"file": "Site-Scrapbook-phone.dc.html", "page": "index.html", "look": "scrapbook", "width": 390, "height": 4902},
+    {"file": "Site-Stamps.dc.html", "page": "index.html", "look": "stamps", "width": 1280, "height": 3783},
+    {"file": "Site-Stamps-phone.dc.html", "page": "index.html", "look": "stamps", "width": 390, "height": 4864},
+    {"file": "Site-Letter.dc.html", "page": "index.html", "look": "letter", "width": 1280, "height": 3302},
+    {"file": "Site-Letter-phone.dc.html", "page": "index.html", "look": "letter", "width": 390, "height": 4291},
+    {"file": "Site-Events.dc.html", "page": "events.html", "look": "desk", "width": 1280, "height": 3329},
+    {"file": "Site-Events-phone.dc.html", "page": "events.html", "look": "desk", "width": 390, "height": 3744},
+    {"file": "Site-Eboard.dc.html", "page": "eboard.html", "look": "desk", "width": 1280, "height": 4274},
+    {"file": "Site-Eboard-phone.dc.html", "page": "eboard.html", "look": "desk", "width": 390, "height": 4006},
+    {"file": "Site-About.dc.html", "page": "about.html", "look": "desk", "width": 1280, "height": 2622},
+    {"file": "Site-About-phone.dc.html", "page": "about.html", "look": "desk", "width": 390, "height": 2723},
 ]
+
+# On the canvas, links between pages open the matching board.
+PAGE_BOARDS = {
+    "index.html": "Site-Desk.dc.html",
+    "events.html": "Site-Events.dc.html",
+    "eboard.html": "Site-Eboard.dc.html",
+    "about.html": "Site-About.dc.html",
+}
 
 # Local-preview helpers that a board does not need.
 SKIP_SCRIPTS = {"scripts/look.js"}
@@ -104,24 +120,25 @@ def swap_assets(text: str, assets: dict[str, str]) -> str:
 
 def main() -> int:
     assets = json.loads(read(ROOT / "tools" / "canvas-assets.json"))["assets"]
-    font_link, body, scripts = page_parts(read(ROOT / "index.html"))
-    css = strip_comments(bundle_css(ROOT / "styles" / "main.css"))
-    js = "\n".join(read(ROOT / src).strip() for src in scripts)
-
-    body = swap_assets(body, assets)
-    css = swap_assets(css, assets)
-
-    for name, text in (("markup", body), ("styles", css), ("scripts", js)):
-        if "{{" in text:
-            print(f"error: '{{{{' in the {name} would be read as a board placeholder", file=sys.stderr)
-            return 1
-        leftover = re.findall(r"assets/[\w./-]+", text)
-        if leftover:
-            print(f"error: no canvas copy listed for {sorted(set(leftover))}", file=sys.stderr)
-            return 1
+    css = swap_assets(strip_comments(bundle_css(ROOT / "styles" / "main.css")), assets)
 
     OUT.mkdir(parents=True, exist_ok=True)
     for board in BOARDS:
+        font_link, body, scripts = page_parts(read(ROOT / board["page"]))
+        js = "\n".join(read(ROOT / src).strip() for src in scripts if src not in SKIP_SCRIPTS)
+        body = swap_assets(body, assets)
+        for page, target in PAGE_BOARDS.items():
+            body = body.replace(f'href="{page}', f'href="{target}')
+
+        for name, text in (("markup", body), ("styles", css), ("scripts", js)):
+            if "{{" in text:
+                print(f"error: '{{{{' in the {name} would be read as a board placeholder", file=sys.stderr)
+                return 1
+            leftover = re.findall(r"assets/[\w./-]+", text)
+            if leftover:
+                print(f"error: no canvas copy listed for {sorted(set(leftover))}", file=sys.stderr)
+                return 1
+
         props = json.dumps({"$preview": {"width": board["width"], "height": board["height"]}})
         html = TEMPLATE.format(
             title=board["file"].split(".")[0], look=board["look"],

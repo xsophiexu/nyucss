@@ -70,7 +70,8 @@
   transition: text-decoration-color var(--dur-fast);
 }
 
-.site-nav__link:hover {
+.site-nav__link:hover,
+.site-nav__link[aria-current='page'] {
   text-decoration-color: currentColor;
 }
 

@@ -1,57 +1,202 @@
-/* Design exploration: two alternative looks for the sections under the hero.
-   The default look ("desk") is sections.css as written. A look is a class on
+/* Design exploration: other looks for the HOME page, all in the same paper
+   world as the default ("desk", sections.css as written). A look is a class on
    <body>; only what differs is here. Delete the looks that are not chosen. */
 
 /* ================================================================
-   Ledger: flat and quiet. No tilt, no tape, no shadows; ink rules,
-   numbered sections, everything on a two-column grid.
+   Scrapbook: an open album. Events sit side by side on a kraft
+   page, titles are handwritten, the team photos overlap like a
+   handful of prints dropped on the table.
    ================================================================ */
 
-.look-ledger {
-  background-image: none;
-  counter-reset: section;
-}
-
-.look-ledger .print {
-  --tilt: 0deg;
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  outline: 1px solid var(--color-rule);
-}
-
-.look-ledger .print--taped::before,
-.look-ledger .print--taped::after,
-.look-ledger .section-head__mark {
+.look-scrapbook .section-head__mark,
+.look-scrapbook .section-head__kicker {
   display: none;
 }
 
-.look-ledger .snapshots .print {
-  translate: none;
+.look-scrapbook .section-head__title {
+  font-family: var(--font-hand);
+  font-size: calc(var(--text-title) * 1.05);
+  font-weight: 700;
+  letter-spacing: 0;
+  rotate: -2deg;
 }
 
-/* Heading: number and kicker on a rule, title underneath, all flush left. */
-.look-ledger .section-head {
-  justify-items: start;
+.look-scrapbook .events {
+  background-color: var(--paper-kraft);
+  background-image: radial-gradient(rgb(90 60 30 / 0.1) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+.look-scrapbook .events .wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10) clamp(2rem, 6cqi, 5rem);
+}
+
+.look-scrapbook .events .section-head,
+.look-scrapbook .events .section__more {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+
+.look-scrapbook .feature,
+.look-scrapbook .feature + .feature {
+  display: block;
+  max-width: 24rem;
+  margin: 0 auto;
+}
+
+.look-scrapbook .feature + .feature {
+  margin-top: var(--space-10); /* the second page sits a little lower */
+}
+
+.look-scrapbook .feature__media {
+  max-width: 19rem;
+  margin: 0 auto var(--space-8);
+}
+
+.look-scrapbook .feature .print { --tilt: -4deg; }
+.look-scrapbook .feature--flip .print { --tilt: 3deg; }
+
+.look-scrapbook .events .print--taped::before,
+.look-scrapbook .events .print--taped::after {
+  background: color-mix(in srgb, var(--red-brand) 55%, transparent);
+}
+
+/* A ruled notebook page with a red margin line. */
+.look-scrapbook .about__sheet {
+  padding-left: clamp(3rem, 9cqi, 6rem);
+  background-image:
+    linear-gradient(90deg, transparent 2.25rem, color-mix(in srgb, var(--red-brand) 40%, transparent) 2.25rem, color-mix(in srgb, var(--red-brand) 40%, transparent) calc(2.25rem + 1px), transparent calc(2.25rem + 1px)),
+    repeating-linear-gradient(transparent 0 1.85rem, var(--color-hairline) 1.85rem calc(1.85rem + 1px));
+  background-size: auto;
+  rotate: 0.8deg;
+}
+
+.look-scrapbook .teams {
+  gap: 0;
+  padding-block: var(--space-4);
+}
+
+.look-scrapbook .team {
+  margin-inline: -0.5rem;
+}
+
+.look-scrapbook .team:nth-child(3n + 1) .team__photo { --tilt: -5deg; }
+.look-scrapbook .team:nth-child(3n + 2) .team__photo { --tilt: 3deg; translate: 0 0.75rem; }
+.look-scrapbook .team:nth-child(3n) .team__photo { --tilt: -1.5deg; translate: 0 -0.25rem; }
+
+.look-scrapbook .team__name {
+  font-family: var(--font-hand);
+  font-size: 1.125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@container page (max-width: 70rem) {
+  .look-scrapbook .teams {
+    gap: var(--space-5);
+  }
+
+  .look-scrapbook .team {
+    margin-inline: 0;
+  }
+}
+
+@container page (max-width: 44rem) {
+  .look-scrapbook .events .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .look-scrapbook .feature + .feature {
+    margin-top: 0;
+  }
+}
+
+/* ================================================================
+   Stamp sheet: every picture is a perforated stamp. The two events
+   are a pair of large stamps, the teams one sheet of seven, and
+   headings are cancelled with a line either side.
+   ================================================================ */
+
+.look-stamps .print {
+  --tilt: 0deg;
+  --perf: 0.75rem;
+  padding: calc(var(--perf) * 0.9);
+  background: var(--paper-stamp);
+  box-shadow: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--perf)) calc(100% - var(--perf)) no-repeat,
+    radial-gradient(circle, transparent calc(var(--perf) * 0.28), #000 calc(var(--perf) * 0.32)) calc(var(--perf) * -0.5) calc(var(--perf) * -0.5) / var(--perf) var(--perf) round;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - var(--perf)) calc(100% - var(--perf)) no-repeat,
+    radial-gradient(circle, transparent calc(var(--perf) * 0.28), #000 calc(var(--perf) * 0.32)) calc(var(--perf) * -0.5) calc(var(--perf) * -0.5) / var(--perf) var(--perf) round;
+}
+
+.look-stamps .print--taped::before,
+.look-stamps .print--taped::after,
+.look-stamps .section-head__mark {
+  display: none;
+}
+
+/* The mask would cut a shadow off, so the holder casts it. */
+.look-stamps .feature__media,
+.look-stamps .team,
+.look-stamps .reel__item {
+  filter: var(--shadow-stamp);
+}
+
+.look-stamps .section-head__kicker {
+  display: flex;
+  align-items: center;
   gap: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1.5px solid var(--color-ink);
-  text-align: left;
-}
-
-.look-ledger .section:not(.sponsors) .section-head__kicker::before {
-  counter-increment: section;
-  content: '0' counter(section) ' \2014\00a0';
   color: var(--color-brand);
 }
 
-.look-ledger .reel__track {
-  justify-content: flex-start;
+.look-stamps .section-head__kicker::before,
+.look-stamps .section-head__kicker::after {
+  content: '';
+  width: clamp(2rem, 8cqi, 5rem);
+  height: 0.5rem;
+  background: repeating-linear-gradient(transparent 0 0.1875rem, currentColor 0.1875rem 0.25rem);
+  opacity: 0.6;
 }
 
-.look-ledger .reel__caption,
-.look-ledger .feature__label,
-.look-ledger .about__caption {
+.look-stamps .events .wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10) clamp(1.5rem, 5cqi, 4rem);
+}
+
+.look-stamps .events .section-head,
+.look-stamps .events .section__more {
+  grid-column: 1 / -1;
+  margin-block: 0;
+}
+
+.look-stamps .feature,
+.look-stamps .feature + .feature {
+  display: block;
+  max-width: 26rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.look-stamps .feature__media {
+  max-width: 20rem;
+  margin: 0 auto var(--space-6);
+}
+
+.look-stamps .feature .print {
+  --perf: 1rem;
+}
+
+.look-stamps .feature__media img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.look-stamps .feature__label {
   font-family: var(--font-type);
   font-size: var(--text-xs);
   letter-spacing: 0.14em;
@@ -59,162 +204,203 @@
   color: var(--color-text-muted);
 }
 
-.look-ledger .reel__caption,
-.look-ledger .about__caption {
-  text-align: left;
+.look-stamps .feature__text {
+  margin-inline: auto;
 }
 
-.look-ledger .feature {
-  max-width: none;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--color-rule);
-}
-
-.look-ledger .feature + .feature {
-  margin-top: var(--space-14);
-}
-
-.look-ledger .feature__media,
-.look-ledger .feature--flip .feature__media {
-  order: 2;
-  justify-self: end;
-  max-width: 22rem;
-}
-
-.look-ledger .about__sheet {
-  padding: 0;
+.look-stamps .about__sheet {
   background: none;
   box-shadow: none;
-  align-items: start;
+  padding-block: 0;
+  text-align: center;
 }
 
-.look-ledger .about .section-head {
-  grid-column: 1 / -1;
+.look-stamps .about .section-head {
+  justify-items: center;
+  text-align: center;
 }
 
-.look-ledger .snapshots {
-  max-width: none;
-  margin-top: var(--space-10);
-  padding: 0;
+.look-stamps .about__text {
+  margin-inline: auto;
 }
 
-/* The board as a list: small photo, team, names, one row per team. */
-.look-ledger .teams {
-  display: block;
+.look-stamps .facts {
+  justify-content: center;
 }
 
-.look-ledger .team {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 16rem) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-2) var(--space-6);
-  margin: 0;
-  padding-block: var(--space-4);
-  border-top: 1px solid var(--color-rule);
+/* One sheet: the stamps touch. */
+.look-stamps .teams {
+  gap: 0;
 }
 
-.look-ledger .team:last-child {
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.look-ledger .team__name {
-  margin: 0;
-}
-
-.look-ledger .sponsors__title {
-  text-align: left;
-}
-
-.look-ledger .sponsors__list {
-  justify-content: flex-start;
-}
-
-.look-ledger .site-footer {
-  border-top: 1.5px solid var(--color-ink);
+.look-stamps .team__name {
+  padding-inline: var(--space-2);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
 }
 
 @container page (max-width: 70rem) {
-  .look-ledger .teams {
-    padding-inline: var(--gutter-wide);
-    overflow: visible;
-  }
-
-  .look-ledger .team {
-    width: auto;
+  .look-stamps .teams {
+    gap: var(--space-4);
   }
 }
 
 @container page (max-width: 44rem) {
-  .look-ledger .teams {
-    padding-inline: var(--gutter);
-  }
-
-  .look-ledger .team {
-    grid-template-columns: 3rem minmax(0, 1fr);
-  }
-
-  .look-ledger .team__photo {
-    grid-row: span 2;
-  }
-
-  .look-ledger .feature {
+  .look-stamps .events .wrap {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .look-ledger .feature__media,
-  .look-ledger .feature--flip .feature__media {
-    order: 0;
-    justify-self: start;
-    max-width: 14rem;
   }
 }
 
 /* ================================================================
-   Red envelope: the envelope's red and gold come down the page.
-   Events sit on a deep red band, the board on kraft, the footer on
-   red again; the paper prints keep their tilt.
+   Letter: everything after the hero is one long typed letter on a
+   single sheet, with a dashed fold between sections. Compact: small
+   posters beside the words, a short row of team photos.
    ================================================================ */
 
-.look-red .events,
-.look-red .site-footer {
-  background: var(--envelope-pocket);
-  color: var(--paper-card);
-  --color-text: var(--paper-card);
-  --color-text-soft: color-mix(in srgb, var(--paper-card) 84%, transparent);
-  --color-text-muted: var(--gold-300);
-  --color-rule: color-mix(in srgb, var(--gold-300) 45%, transparent);
-  --color-brand: var(--gold-300);
-  --color-gold: var(--gold-300);
+.look-letter main > .section:not(.reel) {
+  max-width: 54rem;
+  margin-inline: auto;
+  padding-block: var(--space-14);
+  border-top: 1px dashed var(--color-rule);
+  background-color: var(--color-surface);
+  background-image: radial-gradient(rgb(120 90 60 / 0.06) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+  box-shadow: 0 40px 60px -50px rgb(60 40 30 / 0.55);
 }
 
-.look-red .events .print--taped::before,
-.look-red .events .print--taped::after {
-  background: color-mix(in srgb, var(--gold-300) 70%, transparent);
-}
-
-.look-red .eboard {
-  background: var(--paper-kraft);
-}
-
-.look-red .reel {
-  padding-bottom: var(--section-gap);
-}
-
-.look-red .sponsors {
-  padding-top: var(--section-gap);
-}
-
-.look-red .site-footer {
+.look-letter main > .events {
   border-top: 0;
 }
 
-.look-red .site-footer a:hover {
-  color: var(--gold-300);
+.look-letter main {
+  padding-bottom: var(--section-gap);
 }
 
-.look-red .site-footer :focus-visible,
-.look-red .events :focus-visible {
-  outline-color: var(--gold-300);
+.look-letter .wrap {
+  padding-inline: clamp(1.25rem, 6cqi, 4rem);
+}
+
+.look-letter .site-header .wrap,
+.look-letter .site-footer .wrap {
+  padding-inline: var(--gutter-wide);
+}
+
+.look-letter .section-head {
+  justify-items: start;
+  margin-bottom: var(--space-8);
+  text-align: left;
+}
+
+.look-letter .section-head__mark {
+  display: none;
+}
+
+.look-letter .section-head__title {
+  font-size: calc(var(--text-title) * 0.72);
+}
+
+.look-letter .feature {
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+  max-width: none;
+}
+
+.look-letter .feature + .feature {
+  margin-top: var(--space-10);
+}
+
+.look-letter .feature__media,
+.look-letter .feature--flip .feature__media {
+  order: 0;
+  justify-self: start;
+}
+
+.look-letter .feature .print {
+  --print-border: 0.3125rem;
+}
+
+.look-letter .print--taped::before,
+.look-letter .print--taped::after {
+  width: 3rem;
+  height: 1rem;
+  top: -0.45rem;
+}
+
+.look-letter .print--taped::before { left: -1rem; }
+.look-letter .print--taped::after { right: -1rem; }
+
+.look-letter .feature__title {
+  font-size: calc(var(--text-feature) * 0.75);
+}
+
+.look-letter .section__more {
+  justify-content: flex-start;
+}
+
+.look-letter .about__sheet {
+  max-width: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.look-letter .teams {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding-inline: clamp(1.25rem, 6cqi, 4rem);
+}
+
+.look-letter .team__photo { --print-border: 0.1875rem; }
+
+.look-letter .team__name {
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+}
+
+.look-letter .eboard .section__more {
+  padding-inline: clamp(1.25rem, 6cqi, 4rem);
+}
+
+.look-letter .sponsors {
+  padding-top: var(--space-14);
+}
+
+.look-letter .site-footer {
+  border-top: 0;
+}
+
+@container page (max-width: 70rem) {
+  .look-letter .teams {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .look-letter .team {
+    width: auto;
+  }
+}
+
+@container page (max-width: 58rem) {
+  .look-letter main > .section:not(.reel) {
+    margin-inline: var(--gutter);
+  }
+
+  .look-letter .site-header .wrap,
+  .look-letter .site-footer .wrap {
+    padding-inline: var(--gutter);
+  }
+}
+
+@container page (max-width: 44rem) {
+  .look-letter .feature {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .look-letter .feature__media,
+  .look-letter .feature--flip .feature__media {
+    max-width: none;
+  }
 }
