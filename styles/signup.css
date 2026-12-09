@@ -89,6 +89,17 @@
   display: none;
 }
 
+/* The year and its list together: the list hangs from the year, not from the
+   start of the line, so it opens under "20XX" as in the 162 design. */
+.year-picker__field {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
 .year-picker__list {
   position: absolute;
   left: calc(-10 * var(--pc));
