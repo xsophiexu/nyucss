@@ -173,7 +173,7 @@
   height: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--color-ink);
+  stroke: var(--color-brand); /* red throughout, drawing in and fading out */
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -193,7 +193,6 @@
 .postcard:hover .postcard__pointer path,
 .postcard:focus-within .postcard__pointer path {
   stroke-dashoffset: 0;
-  stroke: var(--color-brand);
   transition-delay: 0s;
 }
 
