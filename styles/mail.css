@@ -249,29 +249,70 @@
 .inkstamp__text { fill: var(--color-brand); font-family: var(--font-sans); font-weight: 700; }
 .inkstamp__year { fill: var(--color-brand); font-family: var(--font-display); }
 
-/* Folding fan at the bottom-left corner. */
+/* Folding fan at the bottom-left corner. It is a button: a click folds its ten
+   pleats together on the pin, another click opens them again. */
 .mail__fan {
   position: absolute;
   left: calc(7.5 * var(--u));
   top: calc(499.2 * var(--u));
   z-index: 7;
   width: calc(207 * var(--u));
-  height: auto;
-  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
   transform-origin: 50% 11.3%;
   transform: rotate(-14deg);
   transition: transform var(--dur-drift) var(--ease-calm) 0.15s;
   filter: drop-shadow(0 6px 6px rgb(80 20 20 / 0.3));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mail__fan svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mail__fan:focus-visible {
+  outline: 1.5px dashed var(--color-ink);
+  outline-offset: 4px;
 }
 
 .hero.is-open .mail__fan {
   transform: translate(calc(-42.2 * var(--u)), calc(-4.7 * var(--u))) rotate(-20deg);
 }
 
+.fan__pleat {
+  transform-box: view-box;
+  transform-origin: 50px 92px;
+  transform: rotate(var(--a));
+  transition: transform var(--dur-glide) var(--ease-settle);
+}
+
 .fan__leaf { fill: var(--color-brand); }
 .fan__rib { fill: none; stroke: var(--color-gold); }
 .fan__pin { fill: var(--color-gold); }
-.fan__blossom { color: var(--gold-300); }
+
+.fan__blossom {
+  color: var(--gold-300);
+  transition: opacity var(--dur-fast) ease;
+}
+
+/* Folded: every pleat swings in under the middle one, nearly closed. */
+.mail__fan[aria-pressed='true'] .fan__pleat {
+  transform: rotate(calc(var(--a) * 0.05));
+}
+
+.mail__fan[aria-pressed='true'] .fan__blossom {
+  opacity: 0;
+}
+
+.mail__fan[aria-pressed='false'] .fan__blossom {
+  transition-delay: 0.4s; /* back once the fan is open again */
+}
 
 /* "you've got mail" and its arrow; fades once the envelope is open. */
 .mail__note {

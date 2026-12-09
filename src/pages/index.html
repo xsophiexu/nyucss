@@ -276,14 +276,64 @@
           <button class="envelope__layer envelope__open" type="button" aria-expanded="false" aria-controls="event-cards" aria-label="Open the envelope to see recent events and tickets" data-envelope-open></button>
         </div>
 
-        <svg class="mail__fan" viewBox="5 44 90 53" aria-hidden="true">
-          <path class="fan__leaf" d="M50 92 L6.77 76.27 A46 46 0 0 1 93.23 76.27 Z"/>
-          <path class="fan__rib" stroke-width="1.2" d="M21.81 81.74 A30 30 0 0 1 78.19 81.74"/>
-          <path class="fan__rib" stroke-width="1" d="M50 92 L93.23 76.27 M50 92 L88.14 66.28 M50 92 L80.78 57.82 M50 92 L71.6 51.38 M50 92 L61.13 47.37 M50 92 V46 M50 92 L38.87 47.37 M50 92 L28.4 51.38 M50 92 L19.22 57.82 M50 92 L11.86 66.28 M50 92 L6.77 76.27"/>
-          <use class="fan__blossom blossom--sm" href="#i-blossom" x="31.4" y="53.4" width="13.2" height="13.2"/>
-          <use class="fan__blossom blossom--xs" href="#i-blossom" x="54.5" y="50.5" width="11" height="11"/>
-          <circle class="fan__pin" cx="50" cy="92" r="3"/>
-        </svg>
+        <button class="mail__fan" type="button" aria-pressed="false" aria-label="Fold the fan" data-fan>
+          <svg viewBox="5 44 90 53" aria-hidden="true">
+            <g class="fan__pleat" style="--a: -63deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: -49deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: -35deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: -21deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: -7deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: 7deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: 21deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: 35deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: 49deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+            </g>
+            <g class="fan__pleat" style="--a: 63deg">
+              <path class="fan__leaf" d="M50 92 L44.39 46.34 A46 46 0 0 1 55.61 46.34 Z"/>
+              <path class="fan__rib" stroke-width="1.2" d="M46.34 62.22 A30 30 0 0 1 53.66 62.22"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L44.39 46.34"/>
+              <path class="fan__rib" stroke-width="1" d="M50 92 L55.61 46.34"/>
+            </g>
+            <use class="fan__blossom blossom--sm" href="#i-blossom" x="31.4" y="53.4" width="13.2" height="13.2"/>
+            <use class="fan__blossom blossom--xs" href="#i-blossom" x="54.5" y="50.5" width="11" height="11"/>
+            <circle class="fan__pin" cx="50" cy="92" r="3"/>
+          </svg>
+        </button>
 
         <div class="mail__note" aria-hidden="true">
           <p class="mail__note-text">you&#8217;ve got mail &#9825;</p>
