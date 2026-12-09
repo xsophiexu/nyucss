@@ -19,15 +19,22 @@
   <defs>
     <!-- Styled with attributes, not classes: page rules do not reach into <use> copies. -->
     <symbol id="i-blossom" viewBox="-22 -22 44 44">
-      <g fill="none" stroke="currentColor" style="stroke-width: var(--blossom-stroke, 2.3)">
-        <ellipse cy="-10.9" rx="10" ry="7.6"/>
-        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(72)"/>
-        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(144)"/>
-        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(216)"/>
-        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(288)"/>
-        <circle r="3.2"/>
+      <!-- --blossom-dash / --blossom-draw let a page draw the lines on (pathLength 1). -->
+      <g fill="none" stroke="currentColor" style="stroke-width: var(--blossom-stroke, 2.3); stroke-dasharray: var(--blossom-dash, none); stroke-dashoffset: var(--blossom-draw, 0)">
+        <!-- Each petal is two halves drawn from its base, so a drawing-on blooms out from the middle. -->
+        <path d="M0 -3.3 A10 7.6 0 0 0 0 -18.5" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 1 0 -18.5" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 0 0 -18.5" transform="rotate(72)" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 1 0 -18.5" transform="rotate(72)" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 0 0 -18.5" transform="rotate(144)" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 1 0 -18.5" transform="rotate(144)" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 0 0 -18.5" transform="rotate(216)" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 1 0 -18.5" transform="rotate(216)" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 0 0 -18.5" transform="rotate(288)" pathLength="1"/>
+        <path d="M0 -3.3 A10 7.6 0 0 1 0 -18.5" transform="rotate(288)" pathLength="1"/>
+        <circle r="3.2" pathLength="1"/>
       </g>
-      <path fill="none" stroke="currentColor" style="stroke-width: calc(var(--blossom-stroke, 2.3) * 0.72)" d="M0 0 L5 -8.7 M0 0 L10 0 M0 0 L5 8.7 M0 0 L-5 8.7 M0 0 L-10 0 M0 0 L-5 -8.7"/>
+      <path fill="none" stroke="currentColor" pathLength="1" style="stroke-width: calc(var(--blossom-stroke, 2.3) * 0.72); stroke-dasharray: var(--blossom-dash, none); stroke-dashoffset: var(--blossom-draw, 0)" d="M0 0 L5 -8.7 M0 0 L10 0 M0 0 L5 8.7 M0 0 L-5 8.7 M0 0 L-10 0 M0 0 L-5 -8.7"/>
     </symbol>
     <symbol id="i-coin" viewBox="-15 -15 30 30">
       <g fill="none" stroke="currentColor">

@@ -70,14 +70,14 @@
 }
 
 .hero__stamp--blossom {
-  left: calc(100% - 150 * var(--pc));
+  left: calc(80 * var(--pc));
   bottom: calc(-56 * var(--pc));
   z-index: 3;
   rotate: -12deg;
 }
 
 .hero__stamp--lantern {
-  left: calc(100% - 100 * var(--pc));
+  left: calc(130 * var(--pc));
   bottom: calc(-76 * var(--pc));
   z-index: 2;
   rotate: 6deg;
@@ -85,6 +85,7 @@
 
 /* Coins on the desk. */
 .hero__coin {
+  display: none; /* only on the desk, side by side */
   position: absolute;
   z-index: 1;
   width: var(--coin-size);
@@ -142,8 +143,7 @@
     width: auto;
   }
 
-  .hero__stamp--blossom { left: calc(80 * var(--pc)); }
-  .hero__stamp--lantern { left: calc(130 * var(--pc)); }
+  .hero__coin { display: block; }
 
   .hero__coin--large {
     left: calc(415 * var(--pc));

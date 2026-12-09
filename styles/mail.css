@@ -277,6 +277,11 @@
   pointer-events: auto;
 }
 
+.hero.is-open .mail__inkstamp {
+  cursor: default;
+  pointer-events: none;
+}
+
 .mail__inkstamp.is-inked {
   animation: ink-fresh 1.4s ease-out;
 }
@@ -323,7 +328,7 @@
 }
 
 .hero.is-open .mail__fan {
-  transform: translate(calc(-96 * var(--u)), calc(-4.7 * var(--u))) rotate(-20deg);
+  transform: translate(calc(-36 * var(--u)), calc(-4.7 * var(--u))) rotate(-20deg);
 }
 
 .mail__fan {
@@ -398,10 +403,8 @@
 .fan__rib { fill: none; stroke: var(--color-gold); }
 .fan__pin { fill: var(--color-gold); }
 
-.fan__blossom {
-  color: var(--gold-300);
-  transition: opacity var(--dur-fast) ease;
-}
+/* The blossoms painted across the pleats (one slice on each). */
+.fan__flower { color: var(--gold-300); }
 
 /* Folded: the pleats swing in close together; the guard, washer and red at
    the pin fade in as they arrive, and the gold edge lines fade out. */
@@ -419,14 +422,6 @@
 .mail__fan.is-folded .fan__fold {
   opacity: 1;
   transition: opacity var(--dur-fold) cubic-bezier(0.5, 0, 0.6, 1);
-}
-
-.mail__fan.is-folded .fan__blossom {
-  opacity: 0;
-}
-
-.mail__fan:not(.is-folded) .fan__blossom {
-  transition-delay: 0.4s; /* back once the fan is open again */
 }
 
 /* "you've got mail" and its arrow; fades once the envelope is open. */

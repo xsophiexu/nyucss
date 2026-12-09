@@ -82,6 +82,7 @@
   document.addEventListener('click', function (event) {
     var seal = event.target.closest && event.target.closest('[data-inkstamp]');
     if (!seal) return;
+    if (seal.closest('.hero.is-open')) return; // stays put once the envelope is open
     seal.classList.remove('is-inked');
     void seal.getBoundingClientRect();
     seal.classList.add('is-inked');
