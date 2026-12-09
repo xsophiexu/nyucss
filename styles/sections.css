@@ -46,6 +46,11 @@
   color: var(--color-brand);
 }
 
+.section-head__link {
+  margin-top: var(--space-1);
+  text-decoration-color: var(--color-brand);
+}
+
 .section-head__lede {
   max-width: 34rem;
   margin: var(--space-2) 0 0;
@@ -257,35 +262,31 @@ a.print:focus-visible {
   }
 }
 
-/* ---- About: a typed sheet ---- */
+/* ---- About: one wide typed sheet, heading left and words right ---- */
 
 .about__sheet {
-  max-width: 46rem;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 5cqi, 4rem);
+  padding: clamp(1.75rem, 5cqi, 4rem);
   background-color: var(--color-surface);
   background-image: radial-gradient(rgb(120 90 60 / 0.06) 1px, transparent 1.3px);
   background-size: 7px 7px;
   box-shadow: var(--shadow-sheet);
 }
 
-/* With a photo taped beside the words (the About page). */
-.about__sheet--photo {
+.about__sheet--wide {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  align-items: center;
-  gap: clamp(2rem, 5cqi, 4rem);
-  max-width: none;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: end;
+  gap: var(--space-6) clamp(2rem, 6cqi, 5rem);
 }
 
 .about .section-head {
   justify-items: start;
-  margin-bottom: var(--space-6);
+  margin-bottom: 0;
   text-align: left;
 }
 
 .about__text {
-  max-width: 34rem;
+  max-width: 36rem;
   margin: 0 0 var(--space-4);
   font-family: var(--font-type);
   font-size: var(--text-sm);
@@ -293,52 +294,9 @@ a.print:focus-visible {
   color: var(--color-text-soft);
 }
 
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-8);
-  margin: var(--space-6) 0 var(--space-3);
-  padding: var(--space-5) 0 0;
-  border-top: 1px solid var(--color-rule);
-  list-style: none;
-  font-family: var(--font-type);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
-}
-
-.facts__item b {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
-  color: var(--color-text);
-}
-
-.about__photo {
-  margin: 0;
-}
-
-.about__photo .print { --tilt: 2deg; }
-
-.about__caption {
-  margin-top: var(--space-4);
-  font-family: var(--font-hand);
-  font-size: 1.375rem;
-  text-align: center;
-  color: var(--color-text-soft);
-}
-
 @container page (max-width: 54rem) {
-  .about__sheet--photo {
+  .about__sheet--wide {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about__photo {
-    max-width: 26rem;
-    justify-self: center;
   }
 }
 
@@ -374,37 +332,6 @@ a.print:focus-visible {
   .snapshots--wall {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-/* ---- A paper button and the line it sits on under a section ---- */
-
-.button-paper {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  min-height: var(--tap-min);
-  padding-inline: var(--space-5);
-  border: 1px solid var(--color-ink);
-  background: var(--color-surface);
-  font-family: var(--font-type);
-  font-size: var(--text-sm);
-  transition: background var(--dur-fast), color var(--dur-fast);
-}
-
-.nyucss .button-paper:hover {
-  background: var(--color-ink);
-  color: var(--color-surface);
-}
-
-.button-paper:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 3px;
-}
-
-.section__more {
-  display: flex;
-  justify-content: center;
-  margin: var(--space-10) 0 0;
 }
 
 /* ---- E-Board: one print per team ---- */
