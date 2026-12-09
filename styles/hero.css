@@ -15,10 +15,11 @@
 
 .hero__stage {
   container: stage / inline-size;
-  /* Side by side, the scene is 1280 x 690 units: size it to fit the window
-     height under the header too, so the bottom is never cut off. It stops
-     shrinking at 70rem, where the layout would switch to the postcard alone. */
-  max-width: max(70rem, min(var(--page-max), (100svh - var(--header-height) - 1rem) * 1280 / 690));
+  /* Side by side, the scene is 1280 x 718 units (690 plus the room above it):
+     size it to fit the window height under the header too, so the bottom is
+     never cut off. It stops shrinking at 70rem, where the layout would switch
+     to the postcard alone. */
+  max-width: max(70rem, min(var(--page-max), (100svh - var(--header-height) - 1rem) * 1280 / 718));
   margin-inline: auto;
 }
 
@@ -120,7 +121,10 @@
       minmax(0, 100fr) minmax(0, 540fr) minmax(0, 60fr) minmax(0, 580fr);
     align-items: start;
     gap: 0;
-    padding: 0;
+    /* A little room above, and the desk runs to the bottom of the window, so
+       the opened envelope slides off the screen's edge, not mid-page. */
+    min-height: calc(100svh - var(--header-height));
+    padding: calc(28 * var(--u)) 0 0;
   }
 
   .hero__postcard {

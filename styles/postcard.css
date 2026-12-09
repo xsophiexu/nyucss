@@ -156,11 +156,11 @@
 
 .postage__stamp {
   position: absolute;
-  right: calc(-22 * var(--pc));
+  right: calc(-14 * var(--pc));
   top: 0;
   z-index: 1;
   --stamp-width: calc(80 * var(--pc));
-  rotate: 4deg;
+  rotate: 8deg;
 }
 
 /* Hand-drawn pointer from "join the mailing list" to the form. Drawn in the
