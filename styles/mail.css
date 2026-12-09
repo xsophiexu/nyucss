@@ -326,7 +326,7 @@
 
 .mail__fan {
   --fold: -46deg; /* folds in toward the left, landing a little short of the leftmost pleat */
-  --dur-fold: 0.5s;  /* the fold in; scripts/fan.js opens it again after a short rest */
+  --dur-fold: 0.5s;  /* the fold in */
   transition:
     transform var(--dur-drift) var(--ease-calm) 0.15s,
     translate var(--dur-base) var(--ease-calm);
@@ -400,7 +400,7 @@
 
 /* Folded: the pleats swing in close together; the guard, washer and red at
    the pin fade in as they arrive, and the gold edge lines fade out. */
-/* It closes, rests folded for a moment (scripts/fan.js), then opens out. */
+/* Folded (scripts/fan.js): the pleats close in and settle. */
 .mail__fan.is-folded .fan__pleat {
   transform: rotate(calc(var(--fold) + var(--a) * 0.035));
   transition: transform var(--dur-fold) cubic-bezier(0.4, 0, 0.2, 1);
