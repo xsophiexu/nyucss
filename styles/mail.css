@@ -1,0 +1,322 @@
+/* The envelope scene. One illustration, 640 x 690 units, placed with --u so it
+   scales with the space it is given. Opening is driven by .hero.is-open. */
+
+.mail {
+  aspect-ratio: 640 / 690;
+}
+
+/* ---- Envelope ---- */
+
+/* Everything that glides down together when the envelope opens. */
+.mail__glide {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transition: transform var(--dur-glide) var(--ease-calm);
+}
+
+.hero:not(.is-open) .mail__glide:has(.envelope__open:hover) {
+  transform: translateY(calc(-4 * var(--u))) rotate(-0.3deg);
+}
+
+.hero.is-open .mail__glide {
+  transform: translateY(calc(230 * var(--u)));
+}
+
+/* Back, front, flap, seal and the button share one rectangle. */
+.envelope__layer {
+  position: absolute;
+  left: calc(50 * var(--u));
+  top: calc(246 * var(--u));
+  width: calc(480 * var(--u));
+  height: calc(290 * var(--u));
+  rotate: 5deg;
+}
+
+.envelope__back {
+  z-index: 1;
+  background:
+    linear-gradient(rgb(28 3 7 / 0.16), transparent calc(30 * var(--u))),
+    var(--envelope-lining);
+}
+
+.envelope__front {
+  z-index: 5;
+}
+
+.envelope__panels,
+.envelope__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.envelope__panels {
+  overflow: visible;
+  filter: var(--shadow-envelope);
+}
+
+.envelope__panel--left { fill: var(--envelope-left); stroke: var(--envelope-left); }
+.envelope__panel--right { fill: var(--envelope-right); stroke: var(--envelope-right); }
+.envelope__panel--pocket { fill: var(--envelope-pocket); stroke: var(--envelope-pocket); }
+
+/* Gold line art; the branches are cut off at the envelope's edges. */
+.envelope__art {
+  overflow: hidden;
+  color: var(--color-gold);
+  pointer-events: none;
+}
+
+.envelope__art .gold-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.envelope__flap-layer {
+  z-index: 6;
+  transition: z-index 0s linear 0.25s;
+}
+
+.hero.is-open .envelope__flap-layer {
+  z-index: 1;
+}
+
+.envelope__flap {
+  position: absolute;
+  left: -0.21%;
+  top: -0.34%;
+  width: 100.42%;
+  height: 56.2%;
+  transform-origin: 50% 0.9%;
+  transition: transform 0.5s ease;
+  filter: drop-shadow(0 6px 6px rgb(50 8 12 / 0.35));
+}
+
+.hero.is-open .envelope__flap {
+  transform: scaleY(-1);
+}
+
+.envelope__flap-lining,
+.envelope__flap-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 99.4%);
+}
+
+.envelope__flap-lining {
+  background: var(--envelope-lining);
+}
+
+/* The outside of the flap disappears halfway through the flip. */
+.envelope__flap-face {
+  background: var(--envelope-flap);
+  color: var(--color-gold);
+  transition: opacity 0s linear 0.25s;
+}
+
+.envelope__flap-face svg {
+  width: 100%;
+  height: 100%;
+}
+
+.envelope__flap-face .gold-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.hero.is-open .envelope__flap-face {
+  opacity: 0;
+}
+
+.envelope__seal-layer {
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* Gold seal with the panda, with a glint. */
+.seal {
+  position: absolute;
+  left: 41.25%;
+  top: 33.8%;
+  width: 17.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 246 214 / 0.75) 0, rgb(255 246 214 / 0) 26%),
+    var(--gold-400);
+  box-shadow:
+    inset 0 0 0 calc(4 * var(--u)) var(--gold-500),
+    inset 0 0 0 calc(6 * var(--u)) var(--envelope-pocket),
+    inset 0 0 0 calc(7.5 * var(--u)) var(--gold-500);
+  filter: drop-shadow(0 2px 2px rgb(40 5 10 / 0.3));
+  transition: opacity 0.25s;
+}
+
+.seal__panda {
+  position: absolute;
+  inset: 25%;
+  background: var(--envelope-pocket);
+  -webkit-mask: url('../assets/logo/css-panda.png') center / contain no-repeat;
+  mask: url('../assets/logo/css-panda.png') center / contain no-repeat;
+}
+
+.hero.is-open .seal {
+  opacity: 0;
+}
+
+/* The whole envelope is one real button. */
+.envelope__open {
+  z-index: 9;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.envelope__open:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: calc(6 * var(--u));
+}
+
+/* ---- Knot tassel, hanging from the top-right corner ---- */
+
+.tassel,
+.tassel__swing {
+  transform-origin: 40% 4.14%; /* the bead it hangs from */
+}
+
+.tassel {
+  position: absolute;
+  left: calc(502.6 * var(--u));
+  top: calc(259.6 * var(--u));
+  z-index: 9;
+  width: calc(96 * var(--u));
+  animation: tassel-sway 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tassel-sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+.tassel__swing {
+  transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.hero:not(.is-open) .mail__glide:has(.envelope__open:hover) .tassel__swing {
+  transform: rotate(4deg);
+}
+
+.tassel svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 6px rgb(60 10 15 / 0.35));
+}
+
+.tassel__cord { fill: none; stroke: var(--red-signal); }
+.tassel__weave { fill: none; stroke: var(--red-thread); }
+.tassel__bead { fill: var(--gold-450); }
+.tassel__bead--top { stroke: var(--gold-700); }
+.tassel__cap { fill: var(--red-signal); }
+
+/* ---- Loose pieces around the envelope ---- */
+
+/* 1959 ink stamp. Drifts down to sit under the envelope's top-right corner. */
+.mail__inkstamp {
+  position: absolute;
+  left: calc(419 * var(--u));
+  top: calc(64 * var(--u));
+  z-index: 1;
+  width: calc(150 * var(--u));
+  height: calc(150 * var(--u));
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+  transform: rotate(10deg);
+  transition: transform var(--dur-drift) var(--ease-calm) 0.15s;
+}
+
+.hero.is-open .mail__inkstamp {
+  transform: translate(calc(47.8 * var(--u)), calc(301.6 * var(--u))) rotate(18deg);
+}
+
+.inkstamp__ring { fill: none; stroke: var(--color-brand); }
+.inkstamp__text { fill: var(--color-brand); font-family: var(--font-sans); font-weight: 700; }
+.inkstamp__year { fill: var(--color-brand); font-family: var(--font-display); }
+
+/* Folding fan at the bottom-left corner. */
+.mail__fan {
+  position: absolute;
+  left: calc(7.5 * var(--u));
+  top: calc(499.2 * var(--u));
+  z-index: 7;
+  width: calc(207 * var(--u));
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 11.3%;
+  transform: rotate(-14deg);
+  transition: transform var(--dur-drift) var(--ease-calm) 0.15s;
+  filter: drop-shadow(0 6px 6px rgb(80 20 20 / 0.3));
+}
+
+.hero.is-open .mail__fan {
+  transform: translate(calc(-42.2 * var(--u)), calc(-4.7 * var(--u))) rotate(-20deg);
+}
+
+.fan__leaf { fill: var(--color-brand); }
+.fan__rib { fill: none; stroke: var(--color-gold); }
+.fan__pin { fill: var(--color-gold); }
+.fan__blossom { color: var(--gold-300); }
+
+/* "you've got mail" and its arrow; fades once the envelope is open. */
+.mail__note {
+  position: absolute;
+  left: calc(116 * var(--u));
+  top: calc(146 * var(--u));
+  z-index: 9;
+  transition: opacity var(--dur-base) ease;
+}
+
+.hero.is-open .mail__note {
+  opacity: 0;
+}
+
+.mail__note-text {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: calc(32 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--color-brand);
+  rotate: -3deg;
+}
+
+.mail__note-arrow {
+  position: absolute;
+  left: calc(129 * var(--u));
+  top: calc(37 * var(--u));
+  width: calc(36 * var(--u));
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mail__blossom {
+  position: absolute;
+  left: calc(581 * var(--u));
+  top: calc(587 * var(--u));
+  z-index: 1;
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  color: var(--color-gold);
+}

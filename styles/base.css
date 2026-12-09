@@ -1,0 +1,84 @@
+/* Page basics. Everything is scoped under .nyucss. */
+
+.nyucss {
+  margin: 0;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(rgb(60 40 30 / 0.1) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  /* Components respond to the page's width, not the window's, so the same
+     build works inside a narrow frame. */
+  container: page / inline-size;
+}
+
+/* Resets use :where() so they carry no weight and any component rule wins. */
+:where(.nyucss) *,
+:where(.nyucss) *::before,
+:where(.nyucss) *::after {
+  box-sizing: border-box;
+}
+
+:where(.nyucss) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.nyucss) button {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.nyucss) :where(img, svg, video) {
+  display: block;
+}
+
+.nyucss [hidden] {
+  display: none !important;
+}
+
+.nyucss .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The shared SVG definitions take no space. */
+.nyucss .sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---- Shared marks drawn from the sprite ---- */
+
+/* Plum blossom. --blossom-stroke is in the symbol's own units (44 wide), so
+   smaller blossoms ask for a larger number to keep the line weight. */
+.nyucss .blossom--sm { --blossom-stroke: 3.2; }
+.nyucss .blossom--xs { --blossom-stroke: 3.8; }
+
+/* Hand-drawn checkbox with a tick that is revealed on hover or when checked. */
+.nyucss .tick-box {
+  flex: none;
+  overflow: visible;
+}
+
+.nyucss .tick-box__tick {
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nyucss *,
+  .nyucss *::before,
+  .nyucss *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

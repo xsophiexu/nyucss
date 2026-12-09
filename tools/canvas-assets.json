@@ -1,0 +1,9 @@
+{
+  "note": "Local asset path -> the copy already uploaded to the design canvas (artifact b972b76f-1537-46f1-8606-cc931e82ba3e). Used only by tools/export_canvas_board.py.",
+  "assets": {
+    "assets/logo/css-panda.png": "/_blob/d4cb7af45c8c4ddc9d90fbc945386ec8",
+    "assets/video/singles-day-recap-2026-11.mp4": "/_blob/a1089e1c9954a88433a5c4f51cd2366d",
+    "assets/video/midnight-market-2025.mp4": "/_blob/9c071406400caffa39b34dde25e80cbb",
+    "assets/graphics/shanghai-after-dark-2026-11.jpg": "/_blob/bf7948affa9d2d9751467e7cf31f6cf1"
+  }
+}

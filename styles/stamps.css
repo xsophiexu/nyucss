@@ -1,0 +1,100 @@
+/* Postage: perforated stamps and the printed postmark.
+   A stamp only needs --stamp-width; everything else follows from it. */
+
+.stamp {
+  --stamp-pitch: calc(var(--stamp-width) / 8); /* eight perforations across */
+  width: var(--stamp-width);
+  aspect-ratio: 4 / 5;
+  padding: calc(var(--stamp-width) * 0.0875);
+  background:
+    radial-gradient(
+      circle,
+      transparent calc(var(--stamp-pitch) * 0.3),
+      var(--paper-stamp) calc(var(--stamp-pitch) * 0.35)
+    )
+    calc(var(--stamp-pitch) * -0.5) calc(var(--stamp-pitch) * -0.5) /
+    var(--stamp-pitch) var(--stamp-pitch);
+  filter: var(--shadow-stamp);
+}
+
+.stamp__paper {
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--stamp-width) * 0.0625);
+  background: var(--paper-stamp);
+}
+
+.stamp__face {
+  width: 100%;
+  height: 100%;
+}
+
+.stamp__face svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stamp__type {
+  font-family: var(--font-type);
+  fill: currentColor;
+}
+
+.stamp__line {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* The club stamp: panda and NYUCSS. */
+.stamp--panda .stamp__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--stamp-width) * 0.075);
+  background: var(--paper-frame);
+  box-shadow: inset 0 0 0 1.5px var(--color-brand);
+  color: var(--color-brand);
+}
+
+.stamp--panda img {
+  width: 66%;
+  height: auto;
+}
+
+.stamp__caption {
+  margin-bottom: calc(var(--stamp-width) * -0.04);
+  font-family: var(--font-type);
+  font-size: calc(var(--stamp-width) * 0.094);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+}
+
+/* Plum blossom, cream line on red. */
+.stamp--blossom .stamp__face {
+  background: var(--color-brand);
+  color: var(--paper-line-art);
+}
+
+/* Lantern, red line on kraft. */
+.stamp--lantern .stamp__face {
+  background: var(--paper-kraft);
+  color: var(--color-brand);
+}
+
+/* ---- Postmark ---- */
+
+.postmark__line {
+  fill: none;
+  stroke: var(--color-postmark);
+}
+
+.postmark__disc {
+  fill: var(--color-surface);
+  stroke: var(--color-postmark);
+}
+
+.postmark__text {
+  font-family: var(--font-type);
+  fill: var(--color-postmark);
+}

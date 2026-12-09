@@ -1,0 +1,125 @@
+/* Site header: brand on the left, section links and the join button on the right. */
+
+.site-header {
+  position: relative;
+  z-index: 8;
+  font-family: var(--font-type);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  max-width: var(--page-max);
+  min-height: var(--header-height);
+  margin-inline: auto;
+  padding: var(--space-3) var(--gutter-wide);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+}
+
+.site-brand__logo {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.site-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.site-brand__name {
+  font-size: var(--text-md);
+}
+
+.site-brand__tagline {
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+  font-size: var(--text-base);
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur-fast);
+}
+
+.site-nav__link:hover {
+  text-decoration-color: currentColor;
+}
+
+.site-nav__link:focus-visible,
+.site-brand:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* The one filled button on the page. */
+.button-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--color-cta);
+  color: var(--white);
+  transition: background var(--dur-fast);
+}
+
+.nyucss .button-cta {
+  color: var(--white);
+}
+
+.button-cta:hover {
+  background: var(--color-cta-hover);
+}
+
+.button-cta:focus-visible {
+  outline: 2px solid var(--color-cta);
+  outline-offset: 3px;
+}
+
+@container page (max-width: 44rem) {
+  .site-header__inner {
+    padding-inline: var(--gutter);
+  }
+
+  .site-nav {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+}
+
+@container page (max-width: 22rem) {
+  .site-brand__tagline {
+    display: none;
+  }
+
+  .site-nav {
+    font-size: var(--text-sm);
+  }
+
+  .button-cta {
+    padding-inline: var(--space-3);
+  }
+}
