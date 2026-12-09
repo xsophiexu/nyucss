@@ -25,18 +25,18 @@ OUT = ROOT / "dist" / "canvas"
 BOARDS = [
     {"file": "Site-Desk.dc.html", "page": "index.html", "look": "desk", "width": 1280, "height": 3907},
     {"file": "Site-Desk-phone.dc.html", "page": "index.html", "look": "desk", "width": 390, "height": 4735},
-    {"file": "Site-Scrapbook.dc.html", "page": "index.html", "look": "scrapbook", "width": 1280, "height": 3540},
-    {"file": "Site-Scrapbook-phone.dc.html", "page": "index.html", "look": "scrapbook", "width": 390, "height": 4629},
+    {"file": "Site-Scrapbook.dc.html", "page": "index.html", "look": "scrapbook", "width": 1280, "height": 3693},
+    {"file": "Site-Scrapbook-phone.dc.html", "page": "index.html", "look": "scrapbook", "width": 390, "height": 4870},
     {"file": "Site-Stamps.dc.html", "page": "index.html", "look": "stamps", "width": 1280, "height": 3488},
     {"file": "Site-Stamps-phone.dc.html", "page": "index.html", "look": "stamps", "width": 390, "height": 4620},
     {"file": "Site-Letter.dc.html", "page": "index.html", "look": "letter", "width": 1280, "height": 3015},
     {"file": "Site-Letter-phone.dc.html", "page": "index.html", "look": "letter", "width": 390, "height": 4093},
     {"file": "Site-Events.dc.html", "page": "events.html", "look": "desk", "width": 1280, "height": 3330},
     {"file": "Site-Events-phone.dc.html", "page": "events.html", "look": "desk", "width": 390, "height": 3746},
-    {"file": "Site-Eboard.dc.html", "page": "eboard.html", "look": "desk", "width": 1280, "height": 2456},
-    {"file": "Site-Eboard-phone.dc.html", "page": "eboard.html", "look": "desk", "width": 390, "height": 3057},
-    {"file": "Site-About.dc.html", "page": "about.html", "look": "desk", "width": 1280, "height": 3244},
-    {"file": "Site-About-phone.dc.html", "page": "about.html", "look": "desk", "width": 390, "height": 3247},
+    {"file": "Site-Eboard.dc.html", "page": "eboard.html", "look": "desk", "width": 1280, "height": 2457},
+    {"file": "Site-Eboard-phone.dc.html", "page": "eboard.html", "look": "desk", "width": 390, "height": 2971},
+    {"file": "Site-About.dc.html", "page": "about.html", "look": "desk", "width": 1280, "height": 3227},
+    {"file": "Site-About-phone.dc.html", "page": "about.html", "look": "desk", "width": 390, "height": 3282},
 ]
 
 # On the canvas, links between pages open the matching board.
