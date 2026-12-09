@@ -28,6 +28,50 @@
   animation: card-rise var(--dur-rise) var(--card-delay, 0s) both;
 }
 
+/* A clear margin round each open card: the pointer can cross from one card to
+   another without touching the envelope underneath. */
+.hero.is-open .event-card::before {
+  content: '';
+  position: absolute;
+  inset: calc(-26 * var(--u));
+}
+
+/* A slight lift under the pointer. */
+.event-card {
+  transition: translate var(--dur-base) var(--ease-calm);
+}
+
+.hero.is-open .event-card:hover {
+  translate: 0 calc(-4 * var(--u));
+}
+
+/* Tucking back in: the opening path, backwards, poster first. */
+.hero.is-closing .event-card {
+  animation: card-sink 0.8s calc(0.5s - var(--card-delay, 0s)) both;
+}
+
+@keyframes card-sink {
+  0% {
+    z-index: 8;
+    opacity: 1;
+    transform: none;
+    animation-timing-function: var(--ease-rise-in);
+  }
+  55% {
+    z-index: 8;
+    transform: var(--card-mouth);
+    animation-timing-function: var(--ease-rise-out);
+  }
+  56% {
+    z-index: 2;
+  }
+  100% {
+    z-index: 2;
+    opacity: 1;
+    transform: var(--card-in);
+  }
+}
+
 /* The cards stay behind the envelope's front until they have left it, and
    only then come forward. */
 @keyframes card-rise {

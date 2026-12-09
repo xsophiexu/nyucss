@@ -2,6 +2,7 @@
 
    - The envelope is a button. Opening adds .is-open to the hero; the motion is
      all CSS. The cards become reachable and focus moves to the first video.
+     Clicking the envelope again tucks the cards back in and closes it.
    - Videos play one at a time, with sound, from the start the first time.
 
    Listeners are delegated from the document. */
@@ -13,6 +14,9 @@
   var VOLUME = 0.35;
   var PLAY_LABEL = 'Play video with sound';
   var PAUSE_LABEL = 'Pause video';
+  var OPEN_LABEL = 'Open the envelope to see recent events and tickets';
+  var CLOSE_LABEL = 'Close the envelope';
+  var CLOSE_MS = 1700; /* how long the tuck-in takes, see .is-closing in CSS */
 
   /* Pages of this site open side by side should not play over each other. */
   var pageId = Math.random().toString(36).slice(2);
@@ -68,7 +72,23 @@
     if (cards) cards.removeAttribute('inert');
     var first = cards && cards.querySelector('[data-video-toggle]');
     if (first) first.focus({ preventScroll: true });
-    button.hidden = true; // it has done its job; the cards take over
+    button.setAttribute('aria-label', CLOSE_LABEL);
+  }
+
+  var closing = null;
+
+  function closeEnvelope(button) {
+    var hero = button.closest('.hero');
+    if (!hero || !hero.classList.contains('is-open')) return;
+    pauseAll(null);
+    var cards = hero.querySelector('[data-event-cards]');
+    if (cards) cards.setAttribute('inert', '');
+    hero.classList.add('is-closing');
+    hero.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', OPEN_LABEL);
+    clearTimeout(closing);
+    closing = setTimeout(function () { hero.classList.remove('is-closing'); }, CLOSE_MS);
   }
 
   document.addEventListener('click', function (event) {
@@ -77,7 +97,9 @@
 
     var envelope = target.closest('[data-envelope-open]');
     if (envelope) {
-      openEnvelope(envelope);
+      var hero = envelope.closest('.hero');
+      if (hero && hero.classList.contains('is-open')) closeEnvelope(envelope);
+      else if (!hero || !hero.classList.contains('is-closing')) openEnvelope(envelope);
       return;
     }
 

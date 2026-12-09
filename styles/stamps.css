@@ -82,6 +82,22 @@
   color: var(--color-brand);
 }
 
+/* Stamps you can pick up (scripts/stamp-swap.js): a slight lift under the
+   pointer. The script moves them with translate/rotate/scale. */
+[data-stamp] {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform var(--dur-fast) var(--ease-calm);
+}
+
+[data-stamp]:hover {
+  transform: translateY(-3px);
+}
+
+[data-stamp].is-flying {
+  z-index: 30 !important;
+}
+
 /* ---- Postmark ---- */
 
 .postmark__line {

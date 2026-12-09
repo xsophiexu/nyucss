@@ -37,8 +37,8 @@
                     <text class="postmark__text" x="24" y="20" text-anchor="middle" font-size="6.5">NEW YORK</text>
                     <text class="postmark__text" x="24" y="28" text-anchor="middle" font-size="6.5">NYUCSS</text>
                   </svg>
-                  <div class="postage__slot">PLACE<br>STAMP</div>
-                  <div class="stamp stamp--panda postage__stamp">
+                  <div class="postage__slot" data-stamp-slot>PLACE<br>STAMP</div>
+                  <div class="stamp stamp--panda postage__stamp" data-stamp="panda">
                     <div class="stamp__paper">
                       <div class="stamp__face">
                         <img src="assets/logo/css-panda.png" alt="">
@@ -105,7 +105,7 @@
             </article>
           </div>
 
-          <div class="stamp stamp--blossom hero__stamp hero__stamp--blossom" aria-hidden="true">
+          <div class="stamp stamp--blossom hero__stamp hero__stamp--blossom" aria-hidden="true" data-stamp="blossom">
             <div class="stamp__paper">
               <div class="stamp__face">
                 <svg viewBox="0 0 60 76">
@@ -123,7 +123,7 @@
             </div>
           </div>
 
-          <div class="stamp stamp--lantern hero__stamp hero__stamp--lantern" aria-hidden="true">
+          <div class="stamp stamp--lantern hero__stamp hero__stamp--lantern" aria-hidden="true" data-stamp="lantern">
             <div class="stamp__paper">
               <div class="stamp__face">
                 <svg viewBox="0 0 60 76">
@@ -331,6 +331,18 @@
             </g>
             <use class="fan__blossom blossom--sm" href="#i-blossom" x="31.4" y="53.4" width="13.2" height="13.2"/>
             <use class="fan__blossom blossom--xs" href="#i-blossom" x="54.5" y="50.5" width="11" height="11"/>
+            <g class="fan__closed">
+              <path class="fan__side" d="M46.2 92 L45.40 89.00 L44.24 86.07 L44.89 83.14 L43.73 80.21 L44.37 77.29 L43.21 74.36 L43.86 71.43 L42.70 68.50 L43.34 65.57 L42.19 62.64 L42.83 59.71 L41.67 56.79 L42.31 53.86 L41.16 50.93 L41.80 48.00 Q43.6 46.2 45 46.9 L46.2 92 Z"/>
+              <path class="fan__guard" stroke-width="0.6" d="M46 93 C45.6 80 45 61 44.6 47.6 Q49.4 44.4 54.6 46.6 C54.6 61 54.4 80 54 93 A4 4 0 0 1 46 93 Z"/>
+              <path class="fan__guard-line" stroke-width="0.5" d="M49.6 88 C49.5 76 49.5 62 49.6 50.5"/>
+              <use class="fan__guard-blossom" href="#i-blossom" x="46.9" y="51" width="5.6" height="5.6"/>
+            </g>
+            <g class="fan__tassel">
+              <path class="fan__cord" stroke-width="0.8" d="M50 94.5 C50.6 97 51.2 99 51.4 101"/>
+              <circle class="fan__knot" cx="51.4" cy="102.2" r="1.5"/>
+              <path class="fan__cap" d="M50.1 103.4 H52.7 L53.1 105.2 H49.7 Z"/>
+              <path class="fan__strands" stroke-width="0.55" d="M50 105 L49.2 113 M50.8 105 L50.5 113.6 M51.6 105 L51.7 113.8 M52.4 105 L52.9 113.4 M53 105 L54 112.8"/>
+            </g>
             <circle class="fan__pin" cx="50" cy="92" r="3"/>
           </svg>
         </button>
