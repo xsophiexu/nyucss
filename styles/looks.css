@@ -8,17 +8,10 @@
    handful of prints dropped on the table.
    ================================================================ */
 
-.look-scrapbook .section-head__mark,
-.look-scrapbook .section-head__kicker {
-  display: none;
-}
-
-.look-scrapbook .section-head__title {
-  font-family: var(--font-hand);
-  font-size: calc(var(--text-title) * 1.05);
-  font-weight: 700;
-  letter-spacing: 0;
-  rotate: -2deg;
+/* Same headings as the desk look, set flush left like notes in an album. */
+.look-scrapbook .section-head {
+  justify-items: start;
+  text-align: left;
 }
 
 .look-scrapbook .events {
