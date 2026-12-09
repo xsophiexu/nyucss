@@ -1,0 +1,156 @@
+/* Hero: the postcard and the red envelope on the desk.
+
+   Two layout units, both lengths, do the scaling:
+     --u   one unit of the envelope scene (640 units wide)
+     --pc  one unit of the postcard (600 units wide)
+   Side by side, both follow the stage width, so the whole 1280 composition
+   scales as one. Below that there is no room for the envelope: the postcard
+   stands alone at normal type sizes, and the envelope's cards are shown as
+   their own section instead (.reel, in sections.css). */
+
+.hero {
+  position: relative;
+  overflow: clip; /* the opened envelope slides off the bottom edge */
+}
+
+.hero__stage {
+  container: stage / inline-size;
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+/* Narrow: the postcard on its own. */
+.hero__layout {
+  --scene-width: min(100cqw - 2 * var(--gutter), 40rem);
+  --u: calc(var(--scene-width) / 640);
+  --pc: 0.0625rem;
+  --postcard-tilt: 0deg; /* straight when it fills the screen */
+  --postcard-open-shift: 0px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-6) var(--gutter) calc(84 * var(--pc)); /* room for the loose stamps */
+}
+
+.hero__postcard {
+  position: relative;
+  z-index: 6;
+  width: min(100%, calc(600 * var(--pc)));
+}
+
+.hero__mail {
+  position: relative;
+  z-index: 5;
+  display: none;
+  width: var(--scene-width);
+  pointer-events: none; /* only the envelope and the cards take clicks */
+}
+
+/* The postcard slides aside as the envelope opens, and lifts under the pointer. */
+.postcard-shift {
+  transition: transform 0.9s var(--ease-calm) 0.1s;
+}
+
+.hero.is-open .postcard-shift {
+  transform: translateX(var(--postcard-open-shift));
+}
+
+.postcard-lift {
+  transition: transform var(--dur-base) var(--ease-settle);
+}
+
+.postcard-lift:hover,
+.postcard-lift:focus-within {
+  transform: translateY(calc(-5 * var(--pc)));
+}
+
+/* Two loose stamps over the postcard's bottom-left corner. */
+.hero__stamp {
+  position: absolute;
+  --stamp-width: calc(72 * var(--pc));
+}
+
+.hero__stamp--blossom {
+  left: calc(100% - 150 * var(--pc));
+  bottom: calc(-56 * var(--pc));
+  z-index: 3;
+  rotate: -12deg;
+}
+
+.hero__stamp--lantern {
+  left: calc(100% - 100 * var(--pc));
+  bottom: calc(-76 * var(--pc));
+  z-index: 2;
+  rotate: 6deg;
+}
+
+/* Coins on the desk. */
+.hero__coin {
+  position: absolute;
+  z-index: 1;
+  width: var(--coin-size);
+  height: var(--coin-size);
+  color: var(--color-gold);
+  pointer-events: none;
+}
+
+.hero__coin--large {
+  --coin-size: calc(34 * var(--pc));
+  left: 8%;
+  top: calc(100% + 10 * var(--pc));
+}
+
+.hero__coin--small {
+  --coin-size: calc(26 * var(--pc));
+  left: calc(8% + 34 * var(--pc));
+  top: calc(100% + 38 * var(--pc));
+}
+
+/* Side by side: the 1280 composition, scaled to the stage. */
+@container stage (min-width: 70rem) {
+  .hero__layout {
+    --scene-width: 50cqw;
+    --u: calc(100cqw / 1280);
+    --pc: var(--u);
+    --postcard-tilt: -2deg;
+    --postcard-open-shift: calc(-20 * var(--u));
+
+    display: grid;
+    /* margin | postcard | overlap | scene: the scene starts under the
+       postcard's right edge, as on the board. */
+    grid-template-columns:
+      minmax(0, 100fr) minmax(0, 540fr) minmax(0, 60fr) minmax(0, 580fr);
+    align-items: start;
+    gap: 0;
+    padding: 0;
+  }
+
+  .hero__postcard {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    z-index: 4;
+    width: auto;
+    margin-top: calc(32 * var(--u));
+  }
+
+  .hero__mail {
+    display: block;
+    grid-column: 3 / 5;
+    grid-row: 1;
+    width: auto;
+  }
+
+  .hero__stamp--blossom { left: calc(80 * var(--pc)); }
+  .hero__stamp--lantern { left: calc(130 * var(--pc)); }
+
+  .hero__coin--large {
+    left: calc(415 * var(--pc));
+    top: calc(100% + 123 * var(--pc));
+  }
+
+  .hero__coin--small {
+    left: calc(449 * var(--pc));
+    top: calc(100% + 151 * var(--pc));
+  }
+}

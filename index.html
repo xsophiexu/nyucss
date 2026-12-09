@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYUCSS · Chinese Student Society</title>
+<meta name="description" content="Chinese Student Society, a student club in New York since 1959. Mahjong nights, festivals, free food and performances. Join the mailing list.">
+<link rel="icon" href="assets/logo/css-panda-red-bg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Special+Elite&amp;family=Caveat:wght@500;700&amp;family=Inter:wght@500;600;700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="nyucss look-desk page-index">
+<script src="scripts/look.js"></script>
+
+<!-- Shared marks. Each use below is its own small SVG, sized to the mark. -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Styled with attributes, not classes: page rules do not reach into <use> copies. -->
+    <symbol id="i-blossom" viewBox="-22 -22 44 44">
+      <g fill="none" stroke="currentColor" style="stroke-width: var(--blossom-stroke, 2.3)">
+        <ellipse cy="-10.9" rx="10" ry="7.6"/>
+        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(72)"/>
+        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(144)"/>
+        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(216)"/>
+        <ellipse cy="-10.9" rx="10" ry="7.6" transform="rotate(288)"/>
+        <circle r="3.2"/>
+      </g>
+      <path fill="none" stroke="currentColor" style="stroke-width: calc(var(--blossom-stroke, 2.3) * 0.72)" d="M0 0 L5 -8.7 M0 0 L10 0 M0 0 L5 8.7 M0 0 L-5 8.7 M0 0 L-10 0 M0 0 L-5 -8.7"/>
+    </symbol>
+    <symbol id="i-coin" viewBox="-15 -15 30 30">
+      <g fill="none" stroke="currentColor">
+        <circle r="13" stroke-width="1.8"/>
+        <circle r="10.4" stroke-width="1.1"/>
+        <path d="M0 -5.4 L5.4 0 L0 5.4 L-5.4 0 Z" stroke-width="1.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-squiggle" viewBox="0 0 100 8" preserveAspectRatio="none">
+      <path d="M1 5 Q10 1 20 4.5 T40 4 T60 4.5 T80 3.5 T99 4" vector-effect="non-scaling-stroke"/>
+    </symbol>
+    <g id="i-box"><rect x="1.5" y="1.5" width="15" height="15" fill="none" stroke-width="1.5" style="stroke: var(--color-ink)"/></g>
+    <g id="i-tick"><path d="M3 10 C4.7 11 6.2 12.6 7.5 15 C9.8 9.6 12.4 5.8 15.4 2.8" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--color-error)"/></g>
+    <g id="i-instagram" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></g>
+    <g id="i-facebook" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21"/></g>
+    <g id="i-email" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="site-header__inner wrap">
+    <div class="site-header__start">
+      <a class="site-brand" href="index.html" aria-label="NYUCSS home">
+        <img class="site-brand__logo" src="assets/logo/css-panda-red-bg.png" alt="" width="36" height="36">
+        <span class="site-brand__name">nyucss</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a class="site-nav__link" href="events.html">events</a>
+        <a class="site-nav__link" href="eboard.html">e-board</a>
+        <a class="site-nav__link" href="about.html">about</a>
+      </nav>
+    </div>
+    <div class="site-header__end">
+      <a class="icon-link" href="https://www.instagram.com/nyucss" target="_blank" rel="noopener" aria-label="NYUCSS on Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"/></svg>
+      </a>
+      <a class="icon-link" href="https://www.facebook.com/nyucss" target="_blank" rel="noopener" aria-label="NYUCSS on Facebook (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"/></svg>
+      </a>
+      <a class="icon-link" href="mailto:nyucss@gmail.com" aria-label="Email NYUCSS">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-email"/></svg>
+      </a>
+      <a class="button-outline" href="https://engage.nyu.edu/organization/chinese-student-society-all-university" target="_blank" rel="noopener" aria-label="NYU Engage (opens in a new tab)">NYU Engage</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__stage">
+    <div class="hero__layout">
+
+      <!-- Postcard -->
+      <div class="hero__postcard" id="join">
+        <div class="postcard-shift">
+          <div class="postcard-lift">
+            <article class="postcard">
+              <div class="postcard__message">
+                <h1 class="postcard__title" id="hero-title">Chinese Student <em>Society</em></h1>
+                <p class="postcard__blurb">Join us for mahjong nights, festivals, free food, performances and more. Sign up for <span class="postcard__nowrap">1&#8211;2 emails</span> a month, and opt out any time.</p>
+                <nav class="checklist" aria-label="Get involved">
+                  <label class="checklist__row checklist__row--list" for="signup-name">
+                    <svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>
+                    <span class="checklist__text">join the mailing list<svg class="checklist__squiggle" aria-hidden="true"><use href="#i-squiggle" width="100%" height="100%"/></svg></span>
+                  </label>
+                  <a class="checklist__row" href="https://engage.nyu.edu/organization/chinese-student-society-all-university" target="_blank" rel="noopener" aria-label="come to an event, on NYU Engage (opens in a new tab)">
+                    <svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>
+                    <span class="checklist__text">come to an event<svg class="checklist__squiggle" aria-hidden="true"><use href="#i-squiggle" width="100%" height="100%"/></svg></span>
+                  </a>
+                  <a class="checklist__row" href="https://www.instagram.com/nyucss" target="_blank" rel="noopener" aria-label="check out our socials, @nyucss on Instagram (opens in a new tab)">
+                    <svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>
+                    <span class="checklist__text">check out our socials<svg class="checklist__squiggle" aria-hidden="true"><use href="#i-squiggle" width="100%" height="100%"/></svg></span>
+                  </a>
+                </nav>
+              </div>
+
+              <div class="postcard__address">
+                <div class="postage" aria-hidden="true">
+                  <svg class="postage__postmark" viewBox="0 0 96 48">
+                    <path class="postmark__line" stroke-width="1.4" d="M0 8 q7 -4 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 M0 17 q7 -4 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 M0 26 q7 -4 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 M0 35 q7 -4 14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+                    <circle class="postmark__disc" cx="24" cy="22" r="21" stroke-width="1.3"/>
+                    <circle class="postmark__line" cx="24" cy="22" r="15" stroke-width="0.8"/>
+                    <text class="postmark__text" x="24" y="20" text-anchor="middle" font-size="6.5">NEW YORK</text>
+                    <text class="postmark__text" x="24" y="28" text-anchor="middle" font-size="6.5">NYUCSS</text>
+                  </svg>
+                  <div class="postage__slot">PLACE<br>STAMP</div>
+                  <div class="stamp stamp--panda postage__stamp">
+                    <div class="stamp__paper">
+                      <div class="stamp__face">
+                        <img src="assets/logo/css-panda.png" alt="">
+                        <span class="stamp__caption">NYUCSS</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <form class="signup" novalidate action="https://eepurl.com/gRHdDD" method="get" target="_blank" aria-label="Join the mailing list" data-signup>
+                  <div class="signup__line">
+                    <label class="signup__label" for="signup-name">to:</label>
+                    <input class="signup__input" id="signup-name" name="name" autocomplete="name" placeholder="your name">
+                  </div>
+                  <div class="signup__line">
+                    <label class="visually-hidden" for="signup-email">Your NYU email</label>
+                    <input class="signup__input" id="signup-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="netid@nyu.edu" required aria-describedby="signup-email-message signup-tip">
+                  </div>
+                  <div class="signup__line year-picker" data-year-picker>
+                    <span class="signup__label" aria-hidden="true">class of</span>
+                    <button class="year-picker__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="signup-years" aria-label="Graduating year" aria-describedby="signup-year-message" data-year-trigger><span data-year-value>20XX</span></button>
+                    <div class="year-picker__list" id="signup-years" role="radiogroup" aria-label="Graduating year" hidden data-year-list>
+                      <label class="year-picker__option"><input type="radio" name="year" value="2026"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>2026</label>
+                      <label class="year-picker__option"><input type="radio" name="year" value="2027"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>2027</label>
+                      <label class="year-picker__option"><input type="radio" name="year" value="2028"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>2028</label>
+                      <label class="year-picker__option"><input type="radio" name="year" value="2029"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>2029</label>
+                      <label class="year-picker__option"><input type="radio" name="year" value="2030"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>2030</label>
+                      <hr class="year-picker__divider">
+                      <label class="year-picker__option"><input type="radio" name="year" value="alumni"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>alumni</label>
+                      <label class="year-picker__option"><input type="radio" name="year" value="other"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>other</label>
+                    </div>
+                  </div>
+
+                  <div class="signup__actions">
+                    <button class="signup__send" type="submit" data-send>
+                      <svg class="signup__send-icon" viewBox="0 0 22 15" aria-hidden="true"><rect x="0.7" y="0.7" width="20.6" height="13.6"/><path d="M1 1.2 L11 8.6 L21 1.2"/></svg>
+                      <span data-send-label>send me mail</span>
+                    </button>
+                    <button class="signup__undo" type="button" hidden data-undo>wrong email? <u>undo</u></button>
+                    <div class="signup__messages" data-messages>
+                      <span class="signup__message" id="signup-email-message" aria-live="polite" data-message="email"></span>
+                      <span class="signup__message" id="signup-year-message" aria-live="polite" data-message="year"></span>
+                      <p class="signup__message" id="signup-tip" aria-live="polite" data-message="tip"></p>
+                    </div>
+                    <svg class="sent-mark" viewBox="0 0 170 96" aria-hidden="true">
+                      <defs><path id="sent-mark-arc" d="M48 48 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+                      <circle class="sent-mark__line" cx="48" cy="48" r="42" stroke-width="1.8" opacity="0.8"/>
+                      <circle class="sent-mark__line" cx="48" cy="48" r="34" stroke-width="0.9" opacity="0.7"/>
+                      <text class="sent-mark__text" font-size="7.4" letter-spacing="1.6" opacity="0.85"><textPath href="#sent-mark-arc">NEW YORK &#183; NYUCSS &#183; RECEIVED &#183;</textPath></text>
+                      <text class="sent-mark__text" x="48" y="54" text-anchor="middle" font-size="15" letter-spacing="2" opacity="0.85">SENT</text>
+                      <path class="sent-mark__line" stroke-width="1.4" opacity="0.7" d="M92 36 q8 -5 16 0 t16 0 t16 0 t16 0 M92 48 q8 -5 16 0 t16 0 t16 0 t16 0 M92 60 q8 -5 16 0 t16 0 t16 0 t16 0"/>
+                    </svg>
+                  </div>
+                  <p class="visually-hidden" role="status" aria-live="polite" data-status></p>
+                </form>
+              </div>
+
+              <svg class="postcard__pointer" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M226 226 C286 256 302 210 372 170" style="--len: 260"/>
+                <path class="postcard__pointer-head" d="M366.2 179.4 L372 170 L361 170.2" style="--len: 30"/>
+              </svg>
+            </article>
+          </div>
+
+          <div class="stamp stamp--blossom hero__stamp hero__stamp--blossom" aria-hidden="true">
+            <div class="stamp__paper">
+              <div class="stamp__face">
+                <svg viewBox="0 0 60 76">
+                  <path class="stamp__line" stroke-width="1.6" stroke-linecap="round" d="M6 64 C18 52 26 40 40 30 C46 26 52 22 58 14"/>
+                  <path class="stamp__line" stroke-width="1.2" stroke-linecap="round" d="M26 42 C24 34 26 28 30 22"/>
+                  <use class="blossom--sm" href="#i-blossom" x="32.3" y="22.3" width="15.4" height="15.4"/>
+                  <use class="blossom--xs" href="#i-blossom" x="23.8" y="15.8" width="12.4" height="12.4"/>
+                  <use class="blossom--xs" href="#i-blossom" x="9.4" y="47.4" width="13.2" height="13.2"/>
+                  <ellipse class="stamp__line" cx="52" cy="18" rx="1.4" ry="1.8"/>
+                  <ellipse class="stamp__line" cx="24" cy="46" rx="1.4" ry="1.8"/>
+                  <text class="stamp__type" x="5" y="11" font-size="8.5">80</text>
+                  <text class="stamp__type" x="30" y="71" text-anchor="middle" font-size="6" letter-spacing="0.6">NEW YORK</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="stamp stamp--lantern hero__stamp hero__stamp--lantern" aria-hidden="true">
+            <div class="stamp__paper">
+              <div class="stamp__face">
+                <svg viewBox="0 0 60 76">
+                  <g transform="translate(5.4 6.48) scale(0.82)">
+                    <path class="stamp__line" d="M30 6 V14"/>
+                    <rect class="stamp__line" x="24" y="14" width="12" height="4"/>
+                    <ellipse class="stamp__line" cx="30" cy="34" rx="17" ry="16" stroke-width="1.3"/>
+                    <path class="stamp__line" stroke-width="0.8" d="M30 18 C16 26 16 42 30 50 M30 18 C23 26 23 42 30 50 M30 18 V50 M30 18 C37 26 37 42 30 50 M30 18 C44 26 44 42 30 50"/>
+                    <rect class="stamp__line" x="24" y="50" width="12" height="4"/>
+                    <path class="stamp__line" stroke-width="0.8" d="M26 54 V64 M28 54 V64 M30 54 V64 M32 54 V64 M34 54 V64"/>
+                  </g>
+                  <text class="stamp__type" x="5" y="11" font-size="8.5">295</text>
+                  <text class="stamp__type" x="30" y="71" text-anchor="middle" font-size="6" letter-spacing="0.6">DYNAMICSS</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <svg class="hero__coin hero__coin--large" aria-hidden="true"><use href="#i-coin" width="100%" height="100%"/></svg>
+          <svg class="hero__coin hero__coin--small" aria-hidden="true"><use href="#i-coin" width="100%" height="100%"/></svg>
+        </div>
+      </div>
+
+      <!-- Envelope scene -->
+      <div class="hero__mail mail">
+        <svg class="mail__inkstamp" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="inkstamp-arc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+          <circle class="inkstamp__ring" cx="100" cy="100" r="96" stroke-width="3"/>
+          <circle class="inkstamp__ring" cx="100" cy="100" r="90" stroke-width="1.2"/>
+          <circle class="inkstamp__ring" cx="100" cy="100" r="60" stroke-width="2"/>
+          <circle class="inkstamp__ring" cx="100" cy="100" r="55" stroke-width="1"/>
+          <text class="inkstamp__text" font-size="14"><textPath href="#inkstamp-arc" textLength="455" lengthAdjust="spacing">CHINESE STUDENT SOCIETY &#9733; NEW YORK &#9733;</textPath></text>
+          <text class="inkstamp__text" x="100" y="80" text-anchor="middle" font-size="15" letter-spacing="4">EST.</text>
+          <text class="inkstamp__year" x="100" y="124" text-anchor="middle" font-size="46">1959</text>
+          <text class="inkstamp__text" text-anchor="middle" font-size="12"><tspan x="70" y="146">&#9733;</tspan><tspan x="100" y="150">&#9733;</tspan><tspan x="130" y="146">&#9733;</tspan></text>
+        </svg>
+
+        <div class="mail__glide">
+          <div class="envelope__layer envelope__back" aria-hidden="true"></div>
+
+          <div class="mail__cards" id="event-cards" inert data-event-cards>
+            <div class="event-card event-card--landscape">
+              <div class="event-card__frame">
+                <div class="video" data-video>
+                  <video src="assets/video/singles-day-recap-2026-11.mp4#t=4.2" loop playsinline preload="metadata" aria-label="Singles Day recap video, November 2026"></video>
+                  <button class="video__toggle" type="button" aria-label="Play video with sound" data-video-toggle>
+                    <svg class="video__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+                    <svg class="video__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="event-card event-card--portrait">
+              <div class="event-card__frame">
+                <div class="video" data-video>
+                  <video src="assets/video/midnight-market-2025.mp4#t=0.1" loop playsinline preload="metadata" aria-label="Midnight Market 2025 recap video"></video>
+                  <div class="video__title" aria-hidden="true"><b>Midnight</b><b>Market</b></div>
+                  <button class="video__toggle" type="button" aria-label="Play video with sound" data-video-toggle>
+                    <svg class="video__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+                    <svg class="video__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="event-card event-card--poster">
+              <a class="event-card__poster" href="https://www.instagram.com/p/DfVRi78B1IA/" target="_blank" rel="noopener">
+                <img src="assets/graphics/shanghai-after-dark-2026-11.jpg" alt="Shanghai After Dark intercollegiate formal poster: Penn, Columbia, Princeton and NYU present, 11.20.26, 7PM">
+              </a>
+              <a class="ticket" href="https://linktr.ee/nyucss" target="_blank" rel="noopener" aria-label="Get tickets for Shanghai After Dark, November 20 at 7PM (opens in a new tab)">
+                <span class="ticket__body">
+                  <span class="ticket__stub" aria-hidden="true">ADMIT ONE</span>
+                  <span class="ticket__main">
+                    <span class="ticket__title">Get tickets <span aria-hidden="true">&#8594;</span></span>
+                    <span class="ticket__meta">Nov 20 &#183; 7PM</span>
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="envelope__layer envelope__front" aria-hidden="true">
+            <svg class="envelope__panels" viewBox="0 0 480 290">
+              <path class="envelope__panel--left" d="M0 0 L240 150.8 L480 0 L480 290 L0 290 Z"/>
+              <path class="envelope__panel--left" stroke-width="2" stroke-linejoin="round" d="M0 0 L240 150.8 L0 290 Z"/>
+              <path class="envelope__panel--right" stroke-width="2" stroke-linejoin="round" d="M480 0 L240 150.8 L480 290 Z"/>
+              <path class="envelope__panel--pocket" stroke-width="2" stroke-linejoin="round" d="M0 290 L240 116 L480 290 Z"/>
+            </svg>
+            <svg class="envelope__art" viewBox="0 0 480 290">
+              <path class="gold-line" stroke-width="1.8" d="M-10 240 C60 200 130 230 210 186"/>
+              <path class="gold-line" stroke-width="1.5" d="M90 218 C110 190 130 186 150 172"/>
+              <use href="#i-blossom" x="43.5" y="197.5" width="33" height="33"/>
+              <use href="#i-blossom" x="126.8" y="176.8" width="26.4" height="26.4"/>
+              <use href="#i-blossom" x="180.6" y="168.6" width="30.8" height="30.8"/>
+              <path class="gold-line" stroke-width="1.8" d="M496 268 C452 256 384 220 298 230"/>
+              <use href="#i-blossom" x="395.7" y="229.7" width="28.6" height="28.6"/>
+              <use href="#i-blossom" x="335.9" y="211.9" width="24.2" height="24.2"/>
+              <g class="gold-line" transform="translate(330 150) scale(0.9)" stroke-width="1.44">
+                <path d="M0 22 H74"/>
+                <path d="M8 22 C-2 22 -2 8 8 8 C10 -2 26 -4 30 6 C34 -2 50 -2 52 8 C62 6 68 14 64 22"/>
+                <path d="M30 6 C24 10 26 18 32 17 C36 16 35 11 31 12"/>
+                <path d="M52 8 C48 12 51 17 55 15"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="envelope__layer envelope__flap-layer" aria-hidden="true">
+            <div class="envelope__flap">
+              <div class="envelope__flap-lining"></div>
+              <div class="envelope__flap-face">
+                <svg viewBox="-1 -1 482 163" preserveAspectRatio="none">
+                  <path class="gold-line" stroke-width="1.8" d="M-14 -4 C40 16 90 18 130 40"/>
+                  <use href="#i-blossom" x="47.9" y="7.9" width="24.2" height="24.2"/>
+                  <use class="blossom--sm" href="#i-blossom" x="100.1" y="22.1" width="19.8" height="19.8"/>
+                  <path class="gold-line" stroke-width="1.8" d="M494 -4 C440 16 390 18 350 40"/>
+                  <use href="#i-blossom" x="407.9" y="7.9" width="24.2" height="24.2"/>
+                  <use class="blossom--sm" href="#i-blossom" x="360.1" y="22.1" width="19.8" height="19.8"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="envelope__layer envelope__seal-layer" aria-hidden="true">
+            <div class="seal"><span class="seal__panda"></span></div>
+          </div>
+
+          <div class="tassel" aria-hidden="true">
+            <div class="tassel__swing">
+              <svg viewBox="0 -100 80 290">
+                <circle class="tassel__bead tassel__bead--top" cx="32" cy="-88" r="4.6" stroke-width="0.8"/>
+                <path class="tassel__cord" stroke-width="2.6" stroke-linecap="round" d="M28.4 -87 C26 -93 27 -97 32 -97 C37 -97 38 -93 35.6 -87"/>
+                <path class="tassel__cord" stroke-width="3" d="M32 -88 C32.5 -48.4 40 -26.4 40 20"/>
+                <circle class="tassel__cord" cx="40" cy="24" r="6" stroke-width="3.4"/>
+                <g transform="translate(40 62) rotate(45)">
+                  <rect class="tassel__cord" x="-24" y="-24" width="48" height="48" rx="6" stroke-width="5"/>
+                  <path class="tassel__weave" stroke-width="3.4" d="M-24 -8 H24 M-24 8 H24 M-8 -24 V24 M8 -24 V24"/>
+                  <circle class="tassel__cord" cx="-24" cy="-24" r="5" stroke-width="3"/>
+                  <circle class="tassel__cord" cx="24" cy="24" r="5" stroke-width="3"/>
+                  <circle class="tassel__cord" cx="24" cy="-24" r="5" stroke-width="3"/>
+                  <circle class="tassel__cord" cx="-24" cy="24" r="5" stroke-width="3"/>
+                </g>
+                <circle class="tassel__bead" cx="40" cy="104" r="6"/>
+                <rect class="tassel__cap" x="33" y="110" width="14" height="10" rx="2"/>
+                <path class="tassel__cord" stroke-width="1.6" d="M34 120 C34 150 33 165 30 188 M35.5 120 C35.4 150 34.6 165 32.2 188 M37 120 C36.8 150 36.2 165 34.4 188 M38.5 120 C38.2 150 37.8 165 36.6 188 M40 120 C39.6 150 39.4 165 38.8 188 M41.5 120 C41 150 41 165 41 188 M43 120 C42.4 150 42.6 165 43.2 188 M44.5 120 C43.8 150 44.2 165 45.4 188 M46 120 C45.2 150 45.8 165 47.6 188"/>
+              </svg>
+            </div>
+          </div>
+
+          <button class="envelope__layer envelope__open" type="button" aria-expanded="false" aria-controls="event-cards" aria-label="Open the envelope to see recent events and tickets" data-envelope-open></button>
+        </div>
+
+        <svg class="mail__fan" viewBox="5 44 90 53" aria-hidden="true">
+          <path class="fan__leaf" d="M50 92 L6.77 76.27 A46 46 0 0 1 93.23 76.27 Z"/>
+          <path class="fan__rib" stroke-width="1.2" d="M21.81 81.74 A30 30 0 0 1 78.19 81.74"/>
+          <path class="fan__rib" stroke-width="1" d="M50 92 L93.23 76.27 M50 92 L88.14 66.28 M50 92 L80.78 57.82 M50 92 L71.6 51.38 M50 92 L61.13 47.37 M50 92 V46 M50 92 L38.87 47.37 M50 92 L28.4 51.38 M50 92 L19.22 57.82 M50 92 L11.86 66.28 M50 92 L6.77 76.27"/>
+          <use class="fan__blossom blossom--sm" href="#i-blossom" x="31.4" y="53.4" width="13.2" height="13.2"/>
+          <use class="fan__blossom blossom--xs" href="#i-blossom" x="54.5" y="50.5" width="11" height="11"/>
+          <circle class="fan__pin" cx="50" cy="92" r="3"/>
+        </svg>
+
+        <div class="mail__note" aria-hidden="true">
+          <p class="mail__note-text">you&#8217;ve got mail &#9825;</p>
+          <svg class="mail__note-arrow" viewBox="845 273 36 44">
+            <path d="M848.24 276 Q878.12 288.4 864 314"/>
+            <path d="M864.05 302 L864 314 L874.12 307.56"/>
+          </svg>
+        </div>
+
+        <svg class="mail__blossom blossom--sm" aria-hidden="true"><use href="#i-blossom" width="100%" height="100%"/></svg>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Recent nights: the envelope's cards as their own section, shown where the envelope is not. -->
+<section class="section reel" aria-labelledby="reel-title">
+  <div class="wrap">
+    <header class="section-head">
+      <svg class="section-head__mark" viewBox="-22 -22 44 44" aria-hidden="true"><use href="#i-blossom" x="-22" y="-22" width="44" height="44"/></svg>
+      <p class="section-head__kicker">fresh from the mailbox</p>
+      <h2 class="section-head__title" id="reel-title">Recent nights</h2>
+    </header>
+  </div>
+  <ul class="reel__track" data-event-reel>
+    <li class="reel__item reel__item--portrait">
+      <div class="print">
+        <div class="video" data-video>
+          <video src="assets/video/midnight-market-2025.mp4#t=0.1" loop playsinline preload="metadata" aria-label="Midnight Market 2025 recap video"></video>
+          <div class="video__title" aria-hidden="true"><b>Midnight</b><b>Market</b></div>
+          <button class="video__toggle" type="button" aria-label="Play video with sound" data-video-toggle>
+              <svg class="video__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+              <svg class="video__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+        </div>
+      </div>
+      <p class="reel__caption">Midnight Market</p>
+    </li>
+    <li class="reel__item reel__item--landscape">
+      <div class="print">
+        <div class="video" data-video>
+          <video src="assets/video/singles-day-recap-2026-11.mp4#t=4.2" loop playsinline preload="metadata" aria-label="Singles Day recap video, November 2026"></video>
+          <button class="video__toggle" type="button" aria-label="Play video with sound" data-video-toggle>
+              <svg class="video__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+              <svg class="video__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+        </div>
+      </div>
+      <p class="reel__caption">Singles Day with KSA</p>
+    </li>
+    <li class="reel__item reel__item--poster">
+      <a class="print" href="https://www.instagram.com/p/DfVRi78B1IA/" target="_blank" rel="noopener">
+        <img src="assets/graphics/shanghai-after-dark-2026-11.jpg" alt="Shanghai After Dark intercollegiate formal poster: Penn, Columbia, Princeton and NYU present, 11.20.26, 7PM" loading="lazy">
+      </a>
+      <p class="reel__caption">Shanghai After Dark</p>
+    </li>
+  </ul>
+</section>
+
+<section class="section events" id="events" aria-labelledby="events-title">
+  <div class="wrap">
+    <header class="section-head">
+      <svg class="section-head__mark" viewBox="-22 -22 44 44" aria-hidden="true"><use href="#i-blossom" x="-22" y="-22" width="44" height="44"/></svg>
+      <p class="section-head__kicker">on the calendar</p>
+      <h2 class="section-head__title" id="events-title">Events</h2>
+      <a class="text-link section-head__link" href="events.html">see all events <span aria-hidden="true">&#8594;</span></a>
+    </header>
+
+    <article class="feature">
+      <div class="feature__media">
+        <div class="print print--taped"><img src="assets/graphics/mahjong-madness-2026-03.jpg" alt="Mahjong Madness poster" width="1200" height="1500" loading="lazy"></div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__label">club favorite &#183; every spring</p>
+        <h3 class="feature__title">Mahjong <em>Madness</em></h3>
+        <p class="feature__text">Learn the tiles or defend your title. Tables for beginners and regulars, snacks all night, and prizes for the last players standing.</p>
+        <a class="text-link" href="events.html#mahjong">more about mahjong madness <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </article>
+
+    <article class="feature feature--flip">
+      <div class="feature__media">
+        <div class="print print--taped"><img src="assets/graphics/dynamicss-2024.jpg" alt="DynamiCSS poster" width="1080" height="1080" loading="lazy"></div>
+      </div>
+      <div class="feature__body">
+        <p class="feature__label">our biggest night &#183; every spring</p>
+        <h3 class="feature__title">Dynami<em>CSS</em></h3>
+        <p class="feature__text">Our annual benefit showcase: one headliner, performances from students on campus, free food and a room full of prizes. Every dollar raised goes to Heart of Dinner, which brings meals to Asian elders.</p>
+        <a class="text-link" href="events.html#dynamicss">more about dynamicss <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about__sheet about__sheet--wide">
+      <header class="section-head">
+        <svg class="section-head__mark" viewBox="-22 -22 44 44" aria-hidden="true"><use href="#i-blossom" x="-22" y="-22" width="44" height="44"/></svg>
+        <p class="section-head__kicker">about us</p>
+        <h2 class="section-head__title" id="about-title">Bringing people together since&#160;<em>1959</em></h2>
+      </header>
+      <div class="about__body">
+        <p class="about__text">The Chinese Student Society promotes Asian heritage, Asian-American ideals and friendships across every background. We are the oldest Asian student group on campus.</p>
+        <p class="about__text">Mahjong nights, festivals, a benefit showcase every spring. Everyone is welcome, no experience needed.</p>
+        <a class="text-link" href="about.html">read our story <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section eboard" id="eboard" aria-labelledby="eboard-title">
+  <div class="wrap">
+    <header class="section-head">
+      <svg class="section-head__mark" viewBox="-22 -22 44 44" aria-hidden="true"><use href="#i-blossom" x="-22" y="-22" width="44" height="44"/></svg>
+      <p class="section-head__kicker">the people behind it</p>
+      <h2 class="section-head__title" id="eboard-title">Meet the E&#8209;Board</h2>
+      <a class="text-link section-head__link" href="eboard.html">see every member <span aria-hidden="true">&#8594;</span></a>
+    </header>
+  </div>
+  <ul class="teams">
+      <li class="team">
+        <div class="print team__photo"><img src="assets/eboard/covers/exec.jpg" alt="The Presidents and Vice Presidents team" width="720" height="900" loading="lazy"></div>
+        <h3 class="team__name">presidents &amp; vice presidents</h3>
+      </li>
+      <li class="team">
+        <div class="print team__photo"><img src="assets/eboard/covers/treasury.jpg" alt="The Treasury and Secretary team" width="720" height="900" loading="lazy"></div>
+        <h3 class="team__name">treasury &amp; secretary</h3>
+      </li>
+      <li class="team">
+        <div class="print team__photo"><img src="assets/eboard/covers/marketing.jpg" alt="The Marketing team" width="720" height="900" loading="lazy"></div>
+        <h3 class="team__name">marketing</h3>
+      </li>
+      <li class="team">
+        <div class="print team__photo"><img src="assets/eboard/covers/events.jpg" alt="The Events Planning and Logistics team" width="720" height="900" loading="lazy"></div>
+        <h3 class="team__name">events planning &amp; logistics</h3>
+      </li>
+      <li class="team">
+        <div class="print team__photo"><img src="assets/eboard/covers/graphics.jpg" alt="The Graphics team" width="720" height="900" loading="lazy"></div>
+        <h3 class="team__name">graphics</h3>
+      </li>
+      <li class="team">
+        <div class="print team__photo"><img src="assets/eboard/covers/photo.jpg" alt="The Photo and Video team" width="720" height="900" loading="lazy"></div>
+        <h3 class="team__name">photo &amp; video</h3>
+      </li>
+      <li class="team">
+        <div class="print team__photo"><img src="assets/eboard/covers/advisors.jpg" alt="The Senior Advisors team" width="720" height="900" loading="lazy"></div>
+        <h3 class="team__name">senior advisors</h3>
+      </li>
+  </ul>
+</section>
+
+<section class="section sponsors" aria-labelledby="sponsors-title">
+  <div class="wrap">
+    <h2 class="sponsors__title" id="sponsors-title">with thanks to our past sponsors</h2>
+    <ul class="sponsors__list">
+      <li class="sponsor" role="img" aria-label="MUJI" style="--logo: url('../assets/sponsors/one-color/muji.png'); --w: 5.59rem; --h: 3.64rem"></li>
+      <li class="sponsor" role="img" aria-label="HEYTEA" style="--logo: url('../assets/sponsors/one-color/heytea.png'); --w: 11.91rem; --h: 1.70rem"></li>
+      <li class="sponsor sponsor--text">Mei Lai Wah</li>
+      <li class="sponsor" role="img" aria-label="Chow House" style="--logo: url('../assets/sponsors/one-color/chow-house.png'); --w: 6.47rem; --h: 3.14rem"></li>
+      <li class="sponsor" role="img" aria-label="Molly Tea" style="--logo: url('../assets/sponsors/one-color/molly-tea.png'); --w: 4.66rem; --h: 4.36rem"></li>
+      <li class="sponsor" role="img" aria-label="Panda Express" style="--logo: url('../assets/sponsors/one-color/panda-express.png'); --w: 4.51rem; --h: 4.51rem"></li>
+      <li class="sponsor" role="img" aria-label="Red Bull" style="--logo: url('../assets/sponsors/one-color/red-bull.png'); --w: 9.25rem; --h: 2.20rem"></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__signoff">
+      <p class="site-footer__love">love, nyucss</p>
+      <p class="site-footer__line">see you at the next one.</p>
+    </div>
+    <address class="site-footer__reply">
+      <span class="site-footer__label">reply to</span>
+      <span class="site-footer__row">Chinese Student Society</span>
+      <span class="site-footer__row">60 Washington Square South</span>
+      <span class="site-footer__row">New York, NY 10012</span>
+      <a class="site-footer__row" href="mailto:nyucss@gmail.com">nyucss@gmail.com</a>
+    </address>
+    <ul class="site-footer__links">
+      <li><a class="text-link" href="https://www.instagram.com/nyucss" target="_blank" rel="noopener">instagram</a></li>
+      <li><a class="text-link" href="https://www.facebook.com/nyucss" target="_blank" rel="noopener">facebook</a></li>
+      <li><a class="text-link" href="https://engage.nyu.edu/organization/chinese-student-society-all-university" target="_blank" rel="noopener">nyu engage</a></li>
+    </ul>
+    <p class="site-footer__small">website built by Sophie Xu</p>
+  </div>
+</footer>
+
+
+<script src="scripts/year-picker.js" defer></script>
+<script src="scripts/signup.js" defer></script>
+<script src="scripts/mail.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+/* Mailing-list form on the postcard: three handwritten lines, the send button,
+   the messages under it and the SENT postmark. Sizes are in --pc. */
+
+.signup {
+  margin: 0;
+}
+
+/* ---- A ruled line ---- */
+
+.signup__line {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(8 * var(--pc));
+  height: calc(40 * var(--pc));
+  padding-bottom: calc(3 * var(--pc));
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-hand);
+  font-size: calc(22 * var(--pc));
+  font-weight: 500;
+  line-height: 1;
+  transition: border-color var(--dur-fast);
+}
+
+.signup__line:focus-within {
+  border-bottom-color: var(--color-ink);
+}
+
+/* Labels and placeholders stay light until the line is filled. */
+.signup__label {
+  white-space: nowrap;
+  color: var(--color-placeholder);
+  transition: color var(--dur-fast);
+}
+
+.signup__line:has(.signup__input:not(:placeholder-shown)) .signup__label,
+.year-picker.has-value .signup__label {
+  color: var(--color-ink);
+}
+
+.signup__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: var(--color-ink);
+}
+
+.signup__input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+/* A wrong line keeps its normal underline; only its hint text darkens a little. */
+.signup__line.has-error .signup__label,
+.signup__line.has-error .signup__input::placeholder,
+.signup__line.has-error:not(.has-value) .year-picker__trigger {
+  color: var(--color-placeholder-strong);
+}
+
+/* ---- Class year: a small paper list ---- */
+
+.year-picker__trigger {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--color-placeholder);
+  cursor: pointer;
+  transition: color var(--dur-fast);
+}
+
+.nyucss .year-picker.has-value .year-picker__trigger {
+  color: var(--color-ink);
+}
+
+.year-picker.is-bare .signup__label {
+  display: none;
+}
+
+.year-picker__list {
+  position: absolute;
+  left: calc(-10 * var(--pc));
+  top: calc(100% + 8 * var(--pc));
+  z-index: 20;
+  display: grid;
+  min-width: calc(96 * var(--pc));
+  padding: calc(8 * var(--pc)) calc(12 * var(--pc));
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-surface);
+  background-image: radial-gradient(rgb(120 90 60 / 0.06) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+  box-shadow: 0 14px 26px -10px rgb(60 40 30 / 0.5);
+  rotate: -1.5deg;
+}
+
+/* Bridges the gap between the line and the list so hover is not lost. */
+.year-picker__list::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: calc(-16 * var(--pc));
+  height: calc(16 * var(--pc));
+}
+
+.year-picker__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--pc));
+  min-height: calc(28 * var(--pc));
+  font-size: calc(21 * var(--pc));
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.year-picker__option:hover {
+  color: var(--color-brand);
+}
+
+.year-picker__option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.year-picker__option .tick-box {
+  width: calc(14 * var(--pc));
+  height: calc(14 * var(--pc));
+}
+
+.year-picker__option input:checked ~ .tick-box .tick-box__tick {
+  opacity: 0.92;
+}
+
+.year-picker__option:has(input:focus-visible) {
+  outline: 1.5px dashed var(--color-ink);
+  outline-offset: 2px;
+}
+
+.year-picker__divider {
+  width: 100%;
+  margin: calc(4 * var(--pc)) 0;
+  border: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--ink-800) 25%, transparent);
+}
+
+/* ---- Send, messages, undo ---- */
+
+.signup__actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: calc(30 * var(--pc));
+}
+
+.signup__send {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--pc));
+  padding: calc(7 * var(--pc)) calc(14 * var(--pc)) calc(7 * var(--pc)) calc(11 * var(--pc));
+  border: 1px solid var(--color-ink);
+  background: var(--color-surface);
+  font-family: var(--font-type);
+  font-size: calc(13 * var(--pc));
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.nyucss .signup__send {
+  color: var(--color-ink);
+}
+
+.signup__send-icon {
+  width: calc(22 * var(--pc));
+  height: calc(15 * var(--pc));
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.nyucss .signup__send:hover {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-surface);
+}
+
+/* "fix and retry": the only red in an error state. */
+.nyucss .signup__send.is-fix {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.nyucss .signup__send.is-fix:hover {
+  background: var(--color-brand);
+  color: var(--color-surface);
+}
+
+/* "confirm send": dark ink, for a non-NYU address. */
+.nyucss .signup__send.is-confirm:hover {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.signup__send:focus-visible {
+  outline: 2px dashed var(--color-ink);
+  outline-offset: 3px;
+}
+
+.signup__messages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(3 * var(--pc));
+  min-height: calc(48 * var(--pc)); /* room for three lines, so nothing jumps */
+  margin-top: calc(9 * var(--pc));
+  font-family: var(--font-type);
+  font-size: max(calc(11 * var(--pc)), 0.625rem);
+  line-height: 1.45;
+  text-align: right;
+  color: var(--color-hint);
+}
+
+.signup__message {
+  margin: 0;
+}
+
+.signup__message:empty {
+  display: none;
+}
+
+.signup__messages.is-flash {
+  animation: signup-flash 0.7s ease;
+}
+
+@keyframes signup-flash {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
+
+.signup__undo {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-type);
+  font-size: max(calc(11 * var(--pc)), 0.625rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.nyucss .signup__undo {
+  color: var(--color-hint);
+}
+
+.signup__undo u {
+  text-decoration-color: color-mix(in srgb, var(--red-brand) 60%, transparent);
+  text-underline-offset: 3px;
+}
+
+.nyucss .signup__undo:hover {
+  color: var(--color-brand);
+}
+
+.signup__undo:focus-visible {
+  outline: 1.5px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* ---- Sent ---- */
+
+.sent-mark {
+  position: absolute;
+  left: calc(10 * var(--pc));
+  top: calc(-4 * var(--pc));
+  z-index: 6;
+  width: calc(170 * var(--pc));
+  height: auto;
+  opacity: 0;
+  transform: rotate(-14deg) scale(1.15);
+  transition: opacity 0.3s ease 0.2s, transform 0.3s ease 0.2s;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.sent-mark__line {
+  fill: none;
+  stroke: var(--color-error);
+}
+
+.sent-mark__text {
+  fill: var(--color-error);
+  font-family: var(--font-type);
+}
+
+.postcard.is-sent .sent-mark {
+  opacity: 1;
+  transform: rotate(-14deg) scale(1);
+}
+
+/* Undo lifts the postmark first. */
+.postcard.is-unsending .sent-mark {
+  opacity: 0;
+  transform: rotate(-14deg) scale(1.08);
+  transition-delay: 0s;
+}
+
+.postcard.is-sent .signup__messages {
+  visibility: hidden;
+}
+
+.postcard.is-sent .signup__input,
+.postcard.is-sent .signup__label,
+.nyucss .postcard.is-sent .year-picker__trigger {
+  color: var(--ink-900);
+}
+
+@media (pointer: coarse) {
+  .signup__send,
+  .year-picker__option {
+    min-height: var(--tap-min);
+  }
+
+  .signup__undo {
+    min-height: var(--tap-min);
+  }
+}

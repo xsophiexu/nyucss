@@ -1,0 +1,454 @@
+/* Parts used by the inner pages (events, e-board, about). They are made of the
+   same paper as the home page: prints, typed labels, serif titles. */
+
+/* ---- Page title on the events page ---- */
+
+.page-intro {
+  padding-bottom: 0;
+}
+
+.page-intro .section-head {
+  margin-bottom: 0;
+}
+
+.page-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-6) 0 0;
+}
+
+/* A plain outlined button, used once on the events page. */
+.button-paper {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--space-5);
+  border: 1px solid var(--color-ink);
+  background: var(--color-surface);
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.nyucss .button-paper:hover {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.button-paper:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* ---- Big page title: title on the left, words (or a photo) on the right ---- */
+
+.page-hero {
+  padding-bottom: var(--space-10);
+}
+
+.page-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: end;
+  gap: var(--space-8) clamp(2rem, 6cqi, 4.5rem);
+}
+
+.page-hero__grid--photo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+}
+
+.page-hero__title {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 1.5rem + 8cqi, 7.5rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+}
+
+.page-hero__title--md {
+  font-size: clamp(2.75rem, 1.4rem + 5.4cqi, 5.75rem);
+  line-height: 0.95;
+}
+
+.page-hero__title em,
+.night__title em {
+  color: var(--color-brand);
+}
+
+.page-hero__text {
+  max-width: 30rem;
+  margin: var(--space-6) 0 0;
+  font-family: var(--font-type);
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--color-text-soft);
+}
+
+.page-hero__aside .page-hero__text {
+  margin-top: 0;
+}
+
+.page-hero__photo {
+  --tilt: 2deg;
+}
+
+/* "Say hello": the club email, set large, beside the e-board title. */
+.say-hello {
+  margin-top: var(--space-6);
+}
+
+.say-hello__email {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding-bottom: 0.1em;
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.2rem + 1.4cqi, 2.125rem);
+  font-style: italic;
+  line-height: 1.1;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.say-hello__email span {
+  font-style: normal;
+  font-size: 0.7em;
+}
+
+.nyucss .say-hello__email:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.say-hello__email:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+}
+
+@container page (max-width: 48rem) {
+  .page-hero__grid,
+  .page-hero__grid--photo {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---- Polaroid: a photo with a wide bottom edge and a handwritten name ---- */
+
+.polaroid {
+  margin: 0;
+  padding: var(--polaroid-pad, 0.75rem) var(--polaroid-pad, 0.75rem) calc(var(--polaroid-pad, 0.75rem) * 1.5);
+  background: var(--paper-frame);
+  box-shadow: var(--shadow-print);
+  rotate: var(--tilt, 0deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.polaroid--photo img {
+  aspect-ratio: 4 / 3;
+}
+
+.polaroid__name {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-hand);
+  font-size: var(--polaroid-name, 1.875rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.polaroid__note {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-type);
+  font-size: var(--polaroid-note, 0.75rem);
+  line-height: 1.35;
+  color: var(--color-text-soft);
+}
+
+.polaroid--taped {
+  position: relative;
+}
+
+.polaroid--taped::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -0.85rem;
+  width: 6rem;
+  height: 2rem;
+  margin-left: -3rem;
+  background: color-mix(in srgb, var(--paper-kraft) 78%, transparent);
+  box-shadow: 0 1px 2px rgb(60 40 30 / 0.18);
+  rotate: -3deg;
+}
+
+.polaroids {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.polaroids > :nth-child(4n + 1) { --tilt: -1.8deg; }
+.polaroids > :nth-child(4n + 2) { --tilt: 1.4deg; }
+.polaroids > :nth-child(4n + 3) { --tilt: -1deg; }
+.polaroids > :nth-child(4n) { --tilt: 1.8deg; }
+
+/* The four leads, large. */
+.leads {
+  padding-top: 0;
+}
+
+.polaroids--leads {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-10);
+}
+
+/* Everyone else, smaller, on a slightly darker band. */
+.everyone {
+  background: color-mix(in srgb, var(--paper-kraft) 55%, var(--color-bg));
+}
+
+.polaroids--all {
+  --polaroid-pad: 0.5rem;
+  --polaroid-name: 1.3125rem;
+  --polaroid-note: 0.65625rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-6);
+}
+
+@container page (max-width: 58rem) {
+  .polaroids--leads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+
+  .polaroids--all {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container page (max-width: 36rem) {
+  .polaroids--leads {
+    --polaroid-pad: 0.5rem;
+    --polaroid-name: 1.5rem;
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .polaroids--all {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-3);
+    --polaroid-pad: 0.3125rem;
+    --polaroid-name: 1.0625rem;
+    --polaroid-note: 0.5625rem;
+  }
+}
+
+/* ---- About: a normal night ---- */
+
+.night {
+  background: color-mix(in srgb, var(--paper-kraft) 55%, var(--color-bg));
+}
+
+.night__title {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.night .polaroid {
+  --polaroid-pad: 0.625rem;
+  --polaroid-name: 1.4375rem;
+}
+
+.night__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-10);
+  margin-top: var(--space-10);
+}
+
+.night__top > .polaroid { --tilt: -1.5deg; }
+
+.night__stack {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.night__stack .polaroid:first-child { --tilt: 1.8deg; }
+.night__stack .polaroid:last-child { --tilt: -1deg; }
+.night__stack img { aspect-ratio: 16 / 10; }
+
+.night__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.night__row .polaroid:nth-child(1) { --tilt: 1.2deg; }
+.night__row .polaroid:nth-child(2) { --tilt: -1.4deg; }
+.night__row .polaroid:nth-child(3) { --tilt: 1.6deg; }
+
+@container page (max-width: 44rem) {
+  .night__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .night__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .night__row .polaroid:last-child {
+    display: none; /* two across on a phone */
+  }
+
+  .night__row .polaroid {
+    --polaroid-pad: 0.375rem;
+    --polaroid-name: 1.125rem;
+  }
+}
+
+/* ---- About: the mission, on a postcard ---- */
+
+.mission__card {
+  position: relative;
+  padding: clamp(2.5rem, 6cqi, 4.5rem) clamp(1.5rem, 6cqi, 4.5rem);
+  background-color: var(--color-surface);
+  background-image: radial-gradient(rgb(120 90 60 / 0.06) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+  box-shadow: var(--shadow-sheet);
+  text-align: center;
+}
+
+.mission__card::before {
+  content: '';
+  position: absolute;
+  inset: 0.625rem;
+  border: 1px solid var(--color-hairline);
+  pointer-events: none;
+}
+
+.mission__stamp {
+  position: absolute;
+  right: clamp(1rem, 4cqi, 2.75rem);
+  top: -1.625rem;
+  --stamp-width: 5rem;
+  rotate: 4deg;
+}
+
+.mission__quote {
+  max-width: 55rem;
+  margin: var(--space-5) auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 2cqi, 2.5rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.mission__text {
+  margin-inline: auto;
+  font-size: var(--text-sm);
+}
+
+.mission__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-7);
+  margin: var(--space-5) 0 0;
+}
+
+@container page (max-width: 36rem) {
+  .mission__stamp {
+    --stamp-width: 3.75rem;
+  }
+}
+
+/* ---- Typed details under a feature ---- */
+
+.details {
+  max-width: 28rem;
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-type);
+  font-size: var(--text-sm);
+}
+
+.details__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--color-rule);
+}
+
+.details__row:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.details dt {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.details dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* ---- Past events: a wall of posters ---- */
+
+.archive__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-14) clamp(1.5rem, 5cqi, 4rem);
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.archive__item:nth-child(odd) .print { --tilt: -1.5deg; }
+.archive__item:nth-child(even) .print { --tilt: 1.5deg; }
+
+.archive__name {
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.archive__note {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-type);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@container page (max-width: 44rem) {
+  .archive__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-10);
+  }
+}

@@ -1,0 +1,157 @@
+/* Site header: mark, name and section links on the left; socials and the
+   NYU Engage link on the right. It stays at the top as the page scrolls. */
+
+/* Shared page gutter for anything that lines up with the header. */
+.wrap {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-wide);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--color-hairline);
+  font-family: var(--font-type);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+
+.site-header__start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.site-header__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.site-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  font-size: 1.25rem;
+}
+
+.site-brand__logo {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+  font-size: var(--text-base);
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color var(--dur-fast);
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current='page'] {
+  text-decoration-color: currentColor;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  transition: color var(--dur-fast);
+}
+
+.icon-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-link:hover {
+  color: var(--color-brand);
+}
+
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  margin-left: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 1.5px solid currentColor;
+  font: 600 0.75rem var(--font-sans);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.nyucss .button-outline:hover {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--white);
+}
+
+.site-brand:focus-visible,
+.site-nav__link:focus-visible,
+.icon-link:focus-visible,
+.button-outline:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+/* Phones: the name and the three links. Socials and Engage are in the footer. */
+@container page (max-width: 44rem) {
+  .wrap {
+    padding-inline: var(--gutter);
+  }
+
+  .site-header__inner {
+    min-height: 3.75rem;
+  }
+
+  .site-header__start {
+    flex: 1;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .site-header__end {
+    display: none;
+  }
+
+  .site-brand {
+    gap: var(--space-2);
+    font-size: var(--text-md);
+  }
+
+  .site-brand__logo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .site-nav {
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+  }
+}

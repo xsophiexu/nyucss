@@ -1,0 +1,273 @@
+/* The postcard: message on the left, stamp and sign-up form on the right.
+   Sizes are in --pc (one postcard unit; 1px at full size). */
+
+.postcard {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(296 * var(--pc)) minmax(0, 1fr);
+  column-gap: calc(30 * var(--pc));
+  min-height: calc(440 * var(--pc));
+  padding: calc(40 * var(--pc)) calc(30 * var(--pc)) calc(34 * var(--pc)) calc(34 * var(--pc));
+  background-color: var(--color-surface);
+  background-image: radial-gradient(rgb(120 90 60 / 0.06) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
+  rotate: var(--postcard-tilt);
+}
+
+/* Printed inner border. */
+.postcard::before {
+  content: '';
+  position: absolute;
+  inset: calc(9 * var(--pc));
+  border: 1px solid var(--color-hairline);
+  pointer-events: none;
+}
+
+.postcard__title {
+  max-width: calc(300 * var(--pc));
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(40 * var(--pc));
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.postcard__title em {
+  color: var(--color-brand);
+}
+
+.postcard__blurb {
+  margin: calc(10 * var(--pc)) 0 0;
+  font-family: var(--font-type);
+  font-size: calc(13 * var(--pc));
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+
+.postcard__nowrap {
+  white-space: nowrap;
+}
+
+/* ---- Checklist: three ways to get involved ---- */
+
+.checklist {
+  display: grid;
+  margin-top: calc(14 * var(--pc));
+  font-family: var(--font-type);
+  font-size: calc(14 * var(--pc));
+}
+
+.checklist__row {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--pc));
+  min-height: calc(38 * var(--pc));
+  cursor: pointer;
+}
+
+.nyucss .checklist__row {
+  color: var(--color-ink);
+}
+
+.checklist__row .tick-box {
+  width: calc(18 * var(--pc));
+  height: calc(18 * var(--pc));
+}
+
+.checklist__text {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Squiggle under the words, wiped in from the left. */
+.checklist__squiggle {
+  position: absolute;
+  left: -3px;
+  bottom: calc(-7 * var(--pc));
+  width: calc(100% + 6px);
+  height: calc(8 * var(--pc));
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.38s ease-out;
+  pointer-events: none;
+}
+
+.checklist__row:hover .tick-box__tick,
+.checklist__row:focus-visible .tick-box__tick,
+.postcard.is-sent .checklist__row--list .tick-box__tick {
+  opacity: 0.92;
+}
+
+.checklist__row:hover .checklist__squiggle,
+.checklist__row:focus-visible .checklist__squiggle,
+.postcard.is-sent .checklist__row--list .checklist__squiggle {
+  clip-path: inset(-6px);
+}
+
+.checklist__row:focus-visible {
+  outline: 1.5px dashed var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ---- Address side ---- */
+
+.postcard__address {
+  border-left: 1px solid var(--color-rule);
+  padding-left: calc(22 * var(--pc));
+}
+
+/* Stamp corner: postmark, the printed "place stamp" box and the stamp. */
+.postage {
+  position: relative;
+  height: calc(110 * var(--pc));
+}
+
+.postage__postmark {
+  position: absolute;
+  left: calc(-8 * var(--pc));
+  top: 0;
+  z-index: 2;
+  width: calc(96 * var(--pc));
+  height: auto;
+}
+
+.postage__slot {
+  position: absolute;
+  right: calc(8 * var(--pc));
+  top: calc(-16 * var(--pc));
+  width: calc(84 * var(--pc));
+  height: calc(100 * var(--pc));
+  padding: calc(4 * var(--pc)) calc(5 * var(--pc));
+  border: 1px solid color-mix(in srgb, var(--ink-800) 45%, transparent);
+  font-family: var(--font-type);
+  font-size: calc(7 * var(--pc));
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--ink-800) 55%, transparent);
+}
+
+.postage__stamp {
+  position: absolute;
+  right: calc(-6 * var(--pc));
+  top: 0;
+  z-index: 1;
+  --stamp-width: calc(80 * var(--pc));
+  rotate: 4deg;
+}
+
+/* Hand-drawn pointer from "join the mailing list" to the form. Drawn in the
+   postcard's own 600 x 440 space, so it is only shown in the two-column card. */
+.postcard__pointer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.postcard__pointer path {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.45, 0, 1, 1) 0.05s;
+}
+
+.postcard__pointer .postcard__pointer-head {
+  transition: stroke-dashoffset 0.2s cubic-bezier(0, 0, 0.35, 1) 0s;
+}
+
+.postcard:hover .postcard__pointer path,
+.postcard:focus-within .postcard__pointer path {
+  stroke-dashoffset: 0;
+  transition-delay: 0s;
+}
+
+.postcard:hover .postcard__pointer .postcard__pointer-head,
+.postcard:focus-within .postcard__pointer .postcard__pointer-head {
+  transition-delay: 0.5s;
+}
+
+.postcard.is-sent .postcard__pointer {
+  display: none;
+}
+
+/* ---- One column, for phones: a short card ----
+   Title and blurb, the stamp in the corner, then the form. The checklist goes:
+   the form is right there, and the header and footer carry the other links. */
+@container stage (max-width: 41.5rem) {
+  .postcard {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(10 * var(--pc));
+    min-height: 0;
+    padding: calc(28 * var(--pc)) calc(24 * var(--pc)) calc(26 * var(--pc));
+  }
+
+  .postcard__title {
+    max-width: calc(100% - 84 * var(--pc)); /* clear of the stamp */
+    font-size: calc(36 * var(--pc));
+  }
+
+  .checklist,
+  .postcard__pointer,
+  .postage__slot,
+  .postage__postmark {
+    display: none;
+  }
+
+  /* The form's own ruled lines are enough: no divider above them. */
+  .postcard__address {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .signup__actions {
+    margin-top: calc(20 * var(--pc));
+  }
+
+  .signup__send {
+    justify-content: center;
+    width: 100%;
+    min-height: var(--tap-min);
+  }
+
+  .signup__messages {
+    min-height: 0;
+  }
+
+  .signup__message:first-child,
+  .signup__messages > :not(:empty) {
+    margin-top: calc(2 * var(--pc));
+  }
+
+  .postage {
+    position: absolute;
+    top: calc(20 * var(--pc));
+    right: calc(20 * var(--pc));
+    width: calc(68 * var(--pc));
+    height: auto;
+  }
+
+  .postage__stamp {
+    position: static;
+    --stamp-width: calc(68 * var(--pc));
+  }
+}
+
+@media (pointer: coarse) {
+  .checklist__row {
+    min-height: var(--tap-min);
+  }
+}
