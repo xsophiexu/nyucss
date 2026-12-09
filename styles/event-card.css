@@ -160,7 +160,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--paper-frame);
-  box-shadow: 0 0 0 6px rgb(246 240 228 / 0.35), 0 6px 14px rgb(0 0 0 / 0.25);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
 }
@@ -189,12 +189,14 @@
 .video.is-playing .video__icon--play { display: none; }
 .video.is-playing .video__icon--pause { display: block; }
 
-/* While playing, the button steps back until you point at the video. */
+/* While playing, the button is gone so the middle of the video stays clear:
+   a click on the video pauses it, and the play button comes back. It still
+   shows for keyboard focus. */
 .video.is-playing .video__toggle {
   opacity: 0;
+  pointer-events: none;
 }
 
-.video.is-playing:hover .video__toggle,
 .video.is-playing .video__toggle:focus-visible {
   opacity: 1;
 }

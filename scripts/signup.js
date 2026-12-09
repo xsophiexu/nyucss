@@ -18,7 +18,7 @@
   var UNDO_FADE_MS = 420;
 
   var TEXT = {
-    send: 'send me mail',
+    send: 'join NYU CSS',
     fix: 'fix and retry',
     confirm: 'confirm send',
     emailMissing: 'we’ll need your email',
@@ -191,12 +191,12 @@
 
     syncButton(form);
 
+    event.preventDefault(); // the card stays on the page: nothing opens elsewhere
+
     if (!blocked) {
       setTimeout(function () { markSent(form); }, 0);
       return;
     }
-
-    event.preventDefault();
 
     var messages = form.querySelector('[data-messages]');
     if (form.dataset.tried && messages) {
