@@ -308,15 +308,17 @@
   height: 100%;
 }
 
+/* It comes in from the side, held a little above the page, presses, lifts
+   and goes back out the way it came. */
 @keyframes stamper-press {
-  0% { opacity: 0; transform: translateY(-120%); animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1); }
-  25% { opacity: 1; transform: translateY(-22%); }
-  34% { transform: translateY(-24%); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
-  40% { transform: translateY(0); animation-timing-function: ease-out; }
-  45% { transform: translateY(1.5%) scaleY(0.95); }
-  53% { transform: translateY(0) scaleY(1); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
-  72% { opacity: 1; transform: translateY(-38%); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
-  100% { opacity: 0; transform: translateY(-130%); }
+  0% { opacity: 0; transform: translate(130%, -18%) rotate(8deg); animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1); }
+  25% { opacity: 1; transform: translate(0, -16%) rotate(0deg); }
+  34% { transform: translate(0, -17%); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  40% { transform: translate(0, 0); animation-timing-function: ease-out; }
+  45% { transform: translate(0, 1.5%) scaleY(0.95); }
+  53% { transform: translate(0, 0) scaleY(1); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  70% { opacity: 1; transform: translate(0, -18%) rotate(0deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  100% { opacity: 0; transform: translate(130%, -20%) rotate(8deg); }
 }
 
 .stamper__knob { fill: var(--red-signal); }
