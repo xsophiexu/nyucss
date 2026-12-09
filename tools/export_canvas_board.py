@@ -20,12 +20,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist" / "canvas"
 
-# One board per width, to show the layout responding.
+# One board per look and width. Heights are the page's measured height at
+# that width, so each board shows the whole page.
 BOARDS = [
-    {"file": "Built162.dc.html", "title": "Built162", "width": 1280, "height": 780},
-    {"file": "Built162-tablet.dc.html", "title": "Built162-tablet", "width": 820, "height": 1324},
-    {"file": "Built162-phone.dc.html", "title": "Built162-phone", "width": 390, "height": 1345},
+    {"file": "Site-Desk.dc.html", "look": "desk", "width": 1280, "height": 4334},
+    {"file": "Site-Desk-phone.dc.html", "look": "desk", "width": 390, "height": 5258},
+    {"file": "Site-Ledger.dc.html", "look": "ledger", "width": 1280, "height": 4690},
+    {"file": "Site-Ledger-phone.dc.html", "look": "ledger", "width": 390, "height": 5360},
+    {"file": "Site-Red.dc.html", "look": "red", "width": 1280, "height": 4438},
+    {"file": "Site-Red-phone.dc.html", "look": "red", "width": 390, "height": 5314},
 ]
+
+# Local-preview helpers that a board does not need.
+SKIP_SCRIPTS = {"scripts/look.js"}
 
 TEMPLATE = """<!doctype html>
 <html lang="en">
@@ -43,7 +50,7 @@ body{{margin:0}}
 {css}
 </style>
 </helmet>
-<div class="nyucss">
+<div class="nyucss look-{look}">
 {body}
 </div>
 </x-dc>
@@ -117,7 +124,8 @@ def main() -> int:
     for board in BOARDS:
         props = json.dumps({"$preview": {"width": board["width"], "height": board["height"]}})
         html = TEMPLATE.format(
-            title=board["title"], font_link=font_link, css=css, body=body, props=props, js=js
+            title=board["file"].split(".")[0], look=board["look"],
+            font_link=font_link, css=css, body=body, props=props, js=js,
         )
         (OUT / board["file"]).write_text(html, encoding="utf-8", newline="\n")
         print(f"wrote dist/canvas/{board['file']} ({len(html) // 1024} KB)")

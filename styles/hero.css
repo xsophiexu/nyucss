@@ -4,8 +4,9 @@
      --u   one unit of the envelope scene (640 units wide)
      --pc  one unit of the postcard (600 units wide)
    Side by side, both follow the stage width, so the whole 1280 composition
-   scales as one. Stacked, the postcard returns to normal type sizes and the
-   scene scales to the space it has. */
+   scales as one. Below that there is no room for the envelope: the postcard
+   stands alone at normal type sizes, and the envelope's cards are shown as
+   their own section instead (.reel, in sections.css). */
 
 .hero {
   position: relative;
@@ -18,7 +19,7 @@
   margin-inline: auto;
 }
 
-/* Stacked: postcard above the envelope. */
+/* Narrow: the postcard on its own. */
 .hero__layout {
   --scene-width: min(100cqw - 2 * var(--gutter), 40rem);
   --u: calc(var(--scene-width) / 640);
@@ -29,8 +30,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(88 * var(--pc)); /* clears the loose stamps under the postcard */
-  padding: var(--space-4) var(--gutter) 0;
+  padding: var(--space-6) var(--gutter) calc(96 * var(--pc)); /* room for the loose stamps */
 }
 
 .hero__postcard {
@@ -42,6 +42,7 @@
 .hero__mail {
   position: relative;
   z-index: 5;
+  display: none;
   width: var(--scene-width);
   pointer-events: none; /* only the envelope and the cards take clicks */
 }
@@ -134,6 +135,7 @@
   }
 
   .hero__mail {
+    display: block;
     grid-column: 3 / 5;
     grid-row: 1;
     width: auto;

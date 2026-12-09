@@ -1,0 +1,220 @@
+/* Design exploration: two alternative looks for the sections under the hero.
+   The default look ("desk") is sections.css as written. A look is a class on
+   <body>; only what differs is here. Delete the looks that are not chosen. */
+
+/* ================================================================
+   Ledger: flat and quiet. No tilt, no tape, no shadows; ink rules,
+   numbered sections, everything on a two-column grid.
+   ================================================================ */
+
+.look-ledger {
+  background-image: none;
+  counter-reset: section;
+}
+
+.look-ledger .print {
+  --tilt: 0deg;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  outline: 1px solid var(--color-rule);
+}
+
+.look-ledger .print--taped::before,
+.look-ledger .print--taped::after,
+.look-ledger .section-head__mark {
+  display: none;
+}
+
+.look-ledger .snapshots .print {
+  translate: none;
+}
+
+/* Heading: number and kicker on a rule, title underneath, all flush left. */
+.look-ledger .section-head {
+  justify-items: start;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1.5px solid var(--color-ink);
+  text-align: left;
+}
+
+.look-ledger .section:not(.sponsors) .section-head__kicker::before {
+  counter-increment: section;
+  content: '0' counter(section) ' \2014\00a0';
+  color: var(--color-brand);
+}
+
+.look-ledger .reel__track {
+  justify-content: flex-start;
+}
+
+.look-ledger .reel__caption,
+.look-ledger .feature__label,
+.look-ledger .about__caption {
+  font-family: var(--font-type);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.look-ledger .reel__caption,
+.look-ledger .about__caption {
+  text-align: left;
+}
+
+.look-ledger .feature {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-rule);
+}
+
+.look-ledger .feature + .feature {
+  margin-top: var(--space-14);
+}
+
+.look-ledger .feature__media,
+.look-ledger .feature--flip .feature__media {
+  order: 2;
+  justify-self: end;
+  max-width: 22rem;
+}
+
+.look-ledger .about__sheet {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  align-items: start;
+}
+
+.look-ledger .about .section-head {
+  grid-column: 1 / -1;
+}
+
+.look-ledger .snapshots {
+  max-width: none;
+  margin-top: var(--space-10);
+  padding: 0;
+}
+
+/* The board as a list: small photo, team, names, one row per team. */
+.look-ledger .teams {
+  display: block;
+}
+
+.look-ledger .team {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 16rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.look-ledger .team:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.look-ledger .team__name {
+  margin: 0;
+}
+
+.look-ledger .sponsors__title {
+  text-align: left;
+}
+
+.look-ledger .sponsors__list {
+  justify-content: flex-start;
+}
+
+.look-ledger .site-footer {
+  border-top: 1.5px solid var(--color-ink);
+}
+
+@container page (max-width: 70rem) {
+  .look-ledger .teams {
+    padding-inline: var(--gutter-wide);
+    overflow: visible;
+  }
+
+  .look-ledger .team {
+    width: auto;
+  }
+}
+
+@container page (max-width: 44rem) {
+  .look-ledger .teams {
+    padding-inline: var(--gutter);
+  }
+
+  .look-ledger .team {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .look-ledger .team__photo {
+    grid-row: span 2;
+  }
+
+  .look-ledger .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .look-ledger .feature__media,
+  .look-ledger .feature--flip .feature__media {
+    order: 0;
+    justify-self: start;
+    max-width: 14rem;
+  }
+}
+
+/* ================================================================
+   Red envelope: the envelope's red and gold come down the page.
+   Events sit on a deep red band, the board on kraft, the footer on
+   red again; the paper prints keep their tilt.
+   ================================================================ */
+
+.look-red .events,
+.look-red .site-footer {
+  background: var(--envelope-pocket);
+  color: var(--paper-card);
+  --color-text: var(--paper-card);
+  --color-text-soft: color-mix(in srgb, var(--paper-card) 84%, transparent);
+  --color-text-muted: var(--gold-300);
+  --color-rule: color-mix(in srgb, var(--gold-300) 45%, transparent);
+  --color-brand: var(--gold-300);
+  --color-gold: var(--gold-300);
+}
+
+.look-red .events .print--taped::before,
+.look-red .events .print--taped::after {
+  background: color-mix(in srgb, var(--gold-300) 70%, transparent);
+}
+
+.look-red .eboard {
+  background: var(--paper-kraft);
+}
+
+.look-red .reel {
+  padding-bottom: var(--section-gap);
+}
+
+.look-red .sponsors {
+  padding-top: var(--section-gap);
+}
+
+.look-red .site-footer {
+  border-top: 0;
+}
+
+.look-red .site-footer a:hover {
+  color: var(--gold-300);
+}
+
+.look-red .site-footer :focus-visible,
+.look-red .events :focus-visible {
+  outline-color: var(--gold-300);
+}

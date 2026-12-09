@@ -10,6 +10,7 @@
   --paper-frame: #F6F0E4;
   --paper-kraft: #EBDDC2;
   --paper-line-art: #F4E8D0;
+  --paper-linen: #E8DECB;
 
   --ink-900: #1E1A18;
   --ink-800: #2B2523;
@@ -69,6 +70,10 @@
   --text-sm: 0.8125rem;   /* 13 */
   --text-base: 0.9375rem; /* 15 */
   --text-md: 1.125rem;    /* 18 */
+  --text-lg: 1.5rem;      /* 24 */
+  /* Headings grow with the page (cqi = 1% of the page container's width). */
+  --text-title: clamp(2.5rem, 1.6rem + 3.6cqi, 4.25rem);
+  --text-feature: clamp(2.25rem, 1.5rem + 3cqi, 3.5rem);
 
   /* ---- Space (4px scale) ---- */
   --space-1: 0.25rem;
@@ -81,17 +86,20 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-14: 3.5rem;
+  --space-20: 5rem;
+  --section-gap: clamp(3.5rem, 2rem + 6cqi, 6.5rem);
 
   /* ---- Layout ---- */
   --page-max: 80rem;        /* the 1280 composition */
   --gutter: var(--space-4);
   --gutter-wide: var(--space-14);
-  --header-height: 5.625rem;
+  --header-height: 4.5rem;
   --tap-min: 2.75rem;       /* 44px touch target */
   --radius-sm: 0.1875rem;
 
   /* ---- Elevation ---- */
   --shadow-card: 0 30px 60px -30px rgb(60 40 30 / 0.55);
+  --shadow-sheet: 0 24px 50px -32px rgb(60 40 30 / 0.5);
   --shadow-print: 0 26px 44px -22px rgb(40 25 15 / 0.55);
   --shadow-stamp: drop-shadow(0 6px 8px rgb(60 35 15 / 0.35));
   --shadow-envelope: drop-shadow(0 26px 30px rgb(60 20 20 / 0.35));

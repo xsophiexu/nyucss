@@ -1,49 +1,56 @@
-/* Site header: brand on the left, section links and the join button on the right. */
+/* Site header: mark, name and section links on the left; socials and the
+   NYU Engage link on the right. It stays at the top as the page scrolls. */
+
+/* Shared page gutter for anything that lines up with the header. */
+.wrap {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter-wide);
+}
 
 .site-header {
-  position: relative;
-  z-index: 8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--color-hairline);
   font-family: var(--font-type);
 }
 
 .site-header__inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  max-width: var(--page-max);
+  gap: var(--space-4);
   min-height: var(--header-height);
-  margin-inline: auto;
-  padding: var(--space-3) var(--gutter-wide);
+}
+
+.site-header__start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.site-header__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 .site-brand {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--space-3);
   min-height: var(--tap-min);
+  font-size: 1.25rem;
 }
 
 .site-brand__logo {
-  width: 2.75rem;
-  height: 2.75rem;
-}
-
-.site-brand__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.site-brand__name {
-  font-size: var(--text-md);
-}
-
-.site-brand__tagline {
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .site-nav {
@@ -59,7 +66,7 @@
   min-height: var(--tap-min);
   text-decoration: underline;
   text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
+  text-underline-offset: 0.35em;
   transition: text-decoration-color var(--dur-fast);
 }
 
@@ -67,59 +74,83 @@
   text-decoration-color: currentColor;
 }
 
-.site-nav__link:focus-visible,
-.site-brand:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-}
-
-/* The one filled button on the page. */
-.button-cta {
+.icon-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
   min-height: var(--tap-min);
-  padding-inline: var(--space-5);
-  border-radius: var(--radius-sm);
-  background: var(--color-cta);
+  transition: color var(--dur-fast);
+}
+
+.icon-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-link:hover {
+  color: var(--color-brand);
+}
+
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.125rem;
+  margin-left: var(--space-2);
+  padding-inline: var(--space-3);
+  border: 1.5px solid currentColor;
+  font: 600 0.75rem var(--font-sans);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.nyucss .button-outline:hover {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
   color: var(--white);
-  transition: background var(--dur-fast);
 }
 
-.nyucss .button-cta {
-  color: var(--white);
-}
-
-.button-cta:hover {
-  background: var(--color-cta-hover);
-}
-
-.button-cta:focus-visible {
-  outline: 2px solid var(--color-cta);
+.site-brand:focus-visible,
+.site-nav__link:focus-visible,
+.icon-link:focus-visible,
+.button-outline:focus-visible {
+  outline: 2px solid var(--color-brand);
   outline-offset: 3px;
 }
 
+/* Phones: the name and the three links. Socials and Engage are in the footer. */
 @container page (max-width: 44rem) {
-  .site-header__inner {
+  .wrap {
     padding-inline: var(--gutter);
   }
 
-  .site-nav {
-    flex: 1 1 100%;
+  .site-header__inner {
+    min-height: 3.75rem;
+  }
+
+  .site-header__start {
+    flex: 1;
     justify-content: space-between;
     gap: var(--space-3);
   }
-}
 
-@container page (max-width: 22rem) {
-  .site-brand__tagline {
+  .site-header__end {
     display: none;
   }
 
-  .site-nav {
-    font-size: var(--text-sm);
+  .site-brand {
+    gap: var(--space-2);
+    font-size: var(--text-md);
   }
 
-  .button-cta {
-    padding-inline: var(--space-3);
+  .site-brand__logo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .site-nav {
+    gap: var(--space-4);
+    font-size: var(--text-sm);
   }
 }

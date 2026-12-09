@@ -204,32 +204,47 @@
   display: none;
 }
 
-/* ---- One column, for narrow stages ---- */
+/* ---- One column, for phones: a short card ----
+   Title and blurb, the stamp in the corner, then the form. The checklist goes:
+   the form is right there, and the header and footer carry the other links. */
 @container stage (max-width: 41.5rem) {
   .postcard {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: calc(24 * var(--pc));
+    row-gap: calc(18 * var(--pc));
     min-height: 0;
-    padding: calc(30 * var(--pc)) calc(26 * var(--pc)) calc(28 * var(--pc));
+    padding: calc(28 * var(--pc)) calc(24 * var(--pc)) calc(22 * var(--pc));
   }
 
   .postcard__title {
-    max-width: none;
+    max-width: calc(100% - 84 * var(--pc)); /* clear of the stamp */
+    font-size: calc(36 * var(--pc));
+  }
+
+  .checklist,
+  .postcard__pointer,
+  .postage__slot,
+  .postage__postmark {
+    display: none;
   }
 
   .postcard__address {
     border-left: 0;
     border-top: 1px solid var(--color-rule);
     padding-left: 0;
-    padding-top: calc(28 * var(--pc));
+    padding-top: calc(6 * var(--pc));
   }
 
-  .postage__postmark {
-    left: 0;
+  .postage {
+    position: absolute;
+    top: calc(20 * var(--pc));
+    right: calc(20 * var(--pc));
+    width: calc(68 * var(--pc));
+    height: auto;
   }
 
-  .postcard__pointer {
-    display: none;
+  .postage__stamp {
+    position: static;
+    --stamp-width: calc(68 * var(--pc));
   }
 }
 
