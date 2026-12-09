@@ -18,7 +18,7 @@
   var UNDO_FADE_MS = 420;
 
   var TEXT = {
-    send: 'send me mail',
+    send: 'join NYU CSS',
     fix: 'fix and retry',
     confirm: 'confirm send',
     emailMissing: 'we’ll need your email',
