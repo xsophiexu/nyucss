@@ -293,7 +293,7 @@
    pleats together on the pin, another click opens them again. */
 .mail__fan {
   position: absolute;
-  left: calc(7.5 * var(--u));
+  left: calc(-4.5 * var(--u));
   top: calc(499.2 * var(--u));
   z-index: 7;
   width: calc(207 * var(--u));
@@ -327,10 +327,13 @@
 .mail__fan {
   --fold: -46deg; /* folds in toward the left, landing a little short of the leftmost pleat */
   --dur-fold: 0.5s;  /* the fold in */
+  /* Moves with the envelope, on the same curve and at the same moment. */
   transition:
-    transform var(--dur-drift) var(--ease-calm) 0.15s,
+    transform 0.55s cubic-bezier(0.2, 0.6, 0.3, 1),
     translate var(--dur-base) var(--ease-calm);
 }
+
+.hero.is-closing .mail__fan { transition-delay: 0.62s, 0s; }
 
 .mail__fan:hover {
   translate: 0 calc(-4 * var(--u));
