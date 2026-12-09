@@ -156,7 +156,7 @@
 
 .postage__stamp {
   position: absolute;
-  right: calc(-6 * var(--pc));
+  right: calc(-22 * var(--pc));
   top: 0;
   z-index: 1;
   --stamp-width: calc(80 * var(--pc));
