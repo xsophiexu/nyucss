@@ -65,6 +65,15 @@
   transform: translateY(calc(-5 * var(--pc)));
 }
 
+/* The loose stamps lift with the postcard, and hovering a stamp lifts it all. */
+.hero__stamp {
+  transition: transform var(--dur-base) var(--ease-settle);
+}
+
+.postcard-shift:has(.postcard-lift:hover, .postcard-lift:focus-within, .hero__stamp:hover) :is(.postcard-lift, .hero__stamp) {
+  transform: translateY(calc(-5 * var(--pc)));
+}
+
 /* Two loose stamps over the postcard's bottom-left corner. */
 .hero__stamp {
   position: absolute;

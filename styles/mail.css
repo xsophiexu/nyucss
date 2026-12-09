@@ -263,6 +263,23 @@
   transform: translate(calc(47.8 * var(--u)), calc(301.6 * var(--u))) rotate(18deg);
 }
 
+/* The seal is a rubber stamp: click it and it lifts and presses down again
+   (scripts/swing.js), the ink coming up fresh. */
+.mail__inkstamp {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.mail__inkstamp.is-inked {
+  animation: ink-fresh 1.4s ease-out;
+}
+
+@keyframes ink-fresh {
+  0%, 30% { opacity: 0.8; }
+  42% { opacity: 1; filter: saturate(1.35); }
+  100% { opacity: 0.8; filter: none; }
+}
+
 .inkstamp__ring { fill: none; stroke: var(--color-brand); }
 .inkstamp__text { fill: var(--color-brand); font-family: var(--font-sans); font-weight: 700; }
 .inkstamp__year { fill: var(--color-brand); font-family: var(--font-display); }

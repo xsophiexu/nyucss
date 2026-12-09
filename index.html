@@ -225,7 +225,7 @@
 
       <!-- Envelope scene -->
       <div class="hero__mail mail">
-        <svg class="mail__inkstamp" viewBox="0 0 200 200" aria-hidden="true">
+        <svg class="mail__inkstamp" viewBox="0 0 200 200" aria-hidden="true" data-inkstamp>
           <defs><path id="inkstamp-arc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
           <circle class="inkstamp__ring" cx="100" cy="100" r="96" stroke-width="3"/>
           <circle class="inkstamp__ring" cx="100" cy="100" r="90" stroke-width="1.2"/>
@@ -328,7 +328,7 @@
           </div>
 
           <div class="tassel" aria-hidden="true">
-            <div class="tassel__swing">
+            <div class="tassel__swing" data-swing>
               <svg viewBox="0 -100 80 290">
                 <circle class="tassel__bead tassel__bead--top" cx="32" cy="-88" r="4.6" stroke-width="0.8"/>
                 <path class="tassel__cord" stroke-width="2.6" stroke-linecap="round" d="M28.4 -87 C26 -93 27 -97 32 -97 C37 -97 38 -93 35.6 -87"/>
@@ -413,7 +413,7 @@
               <path class="fan__guard-line" stroke-width="0.5" d="M49.6 88 C49.5 76 49.5 62 49.6 50.5"/>
               <use class="fan__guard-blossom" href="#i-blossom" x="46.9" y="51" width="5.6" height="5.6"/>
             </g>
-            <g class="fan__tassel">
+            <g class="fan__tassel" data-swing>
               <path class="fan__cord" stroke-width="0.8" d="M50 94.5 C50.6 97 51.2 99 51.4 101"/>
               <circle class="fan__knot" cx="51.4" cy="102.2" r="1.5"/>
               <path class="fan__cap" d="M50.1 103.4 H52.7 L53.1 105.2 H49.7 Z"/>
@@ -622,5 +622,6 @@
 <script src="scripts/sponsors.js" defer></script>
 <script src="scripts/fan.js" defer></script>
 <script src="scripts/stamp-swap.js" defer></script>
+<script src="scripts/swing.js" defer></script>
 </body>
 </html>

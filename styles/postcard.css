@@ -105,6 +105,7 @@
   opacity: 0.92;
 }
 
+.postcard:hover .checklist__row--list .checklist__squiggle,
 .checklist__row:hover .checklist__squiggle,
 .checklist__row:focus-visible .checklist__squiggle,
 .postcard.is-sent .checklist__row--list .checklist__squiggle {

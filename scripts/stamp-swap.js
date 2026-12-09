@@ -1,7 +1,8 @@
 /* Stamps you can move. Click a stamp and it is pressed into the PLACE STAMP
-   box on the postcard; whichever stamp was there takes the clicked stamp's
-   old spot. On phones, where the box is hidden, the club stamp's own corner is
-   the box.
+   box on the postcard, at the club stamp's size; whichever stamp was there
+   takes the clicked stamp's old spot. Click the stamp in the box to peel it
+   off again: it goes back to its own spot, or to whichever spot is free. On
+   phones, where the box is hidden, the club stamp's own corner is the box.
 
    Each stamp stays where it is in the page and is moved with the translate,
    rotate and scale properties, worked out from where things are on screen, so
@@ -94,7 +95,7 @@
       var sr = slot.getBoundingClientRect();
       spots.slot = {
         c: center(sr),
-        h: slot.offsetHeight * sf.k * 0.86,
+        h: info.panda.h, // the size the club stamp has always been
         angle: sf.angle + 1.5
       };
     } else {
@@ -150,6 +151,19 @@
     anim.onfinish = anim.oncancel = function () { el.classList.remove('is-flying'); };
   }
 
+  /* Where a stamp peeled off the box goes: its own spot if free, else any. */
+  function freeHome(name) {
+    var taken = {};
+    Object.keys(state.place).forEach(function (other) {
+      if (other !== name) taken[state.place[other]] = true;
+    });
+    if (!taken['home:' + name]) return 'home:' + name;
+    var free = Object.keys(state.spots).filter(function (spot) {
+      return spot !== 'slot' && !taken[spot];
+    });
+    return free[0] || 'home:' + name;
+  }
+
   function press(name) {
     var el = state.info[name].el;
     if (reduce || !el.animate) return;
@@ -191,7 +205,11 @@
     if (!state) return;
     var name = el.getAttribute('data-stamp');
     var from = state.place[name];
-    if (from === 'slot') { press(name); return; }
+    if (from === 'slot') {
+      if (!state.slotShown) { press(name); return; }
+      fly(name, freeHome(name), true);
+      return;
+    }
     var occupant = null;
     Object.keys(state.place).forEach(function (other) {
       if (other !== name && state.place[other] === 'slot') occupant = other;
