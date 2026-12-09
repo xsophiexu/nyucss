@@ -239,16 +239,14 @@
   filter: drop-shadow(0 6px 6px rgb(60 10 15 / 0.35));
 }
 
-/* Dressed like the fan's tassel: gold string and fittings, a red knot, and a
-   full red skirt with darker strands. */
-.tassel__string { fill: none; stroke: var(--color-gold); }
 .tassel__cord { fill: none; stroke: var(--red-signal); }
 .tassel__weave { fill: none; stroke: var(--red-thread); }
-.tassel__bead { fill: var(--gold-450); stroke: var(--gold-700); }
-.tassel__cap { fill: var(--gold-450); stroke: var(--gold-700); stroke-linejoin: round; }
-.tassel__band { fill: none; stroke: var(--gold-700); }
-.tassel__skirt { fill: var(--red-signal); }
-.tassel__strands { fill: none; stroke: var(--red-signal-dark); }
+.tassel__bead { fill: var(--gold-450); }
+.tassel__bead--top { stroke: var(--gold-700); }
+/* The tassel under the knot shares the fan tassel's reds: two tones of strand. */
+.tassel__cap { fill: var(--tassel-red-dark); }
+.tassel__strand { fill: none; stroke: var(--tassel-red); }
+.tassel__strand--dark { stroke: var(--tassel-red-dark); }
 
 /* ---- Loose pieces around the envelope ---- */
 
@@ -327,7 +325,7 @@
 }
 
 .mail__fan {
-  --fold: -26deg; /* where the folded fan points, leaning left */
+  --fold: -60.8deg; /* folds in on itself to the left: the leftmost pleat stays put */
   transition:
     transform var(--dur-drift) var(--ease-calm) 0.15s,
     translate var(--dur-base) var(--ease-calm);
@@ -382,8 +380,8 @@
 .fan__cord { fill: none; stroke: var(--color-gold); stroke-linecap: round; }
 .fan__knot { fill: var(--color-brand); stroke: var(--color-gold); stroke-width: 0.5; }
 .fan__cap { fill: var(--color-gold); }
-.fan__skirt { fill: var(--color-brand); }
-.fan__strands { fill: none; stroke: var(--red-brand-dark); stroke-linecap: round; }
+.fan__skirt { fill: var(--tassel-red); }
+.fan__strands { fill: none; stroke: var(--tassel-red-dark); stroke-linecap: round; }
 .fan__band { fill: none; stroke: var(--gold-700); }
 
 .mail__fan[aria-pressed='true'] .fan__tassel {
