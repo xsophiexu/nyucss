@@ -3,105 +3,76 @@
    <body>; only what differs is here. Delete the looks that are not chosen. */
 
 /* ================================================================
-   Scrapbook: an open album. Events sit side by side on a kraft
-   page, titles are handwritten, the team photos overlap like a
-   handful of prints dropped on the table.
+   Headline: the desk look exactly, with editorial section headings.
+   Each heading is numbered and set flush left on a hairline, the
+   way a magazine opens a section, with its link at the far right.
    ================================================================ */
 
-/* Same headings as the desk look, set flush left like notes in an album. */
-.look-scrapbook .section-head {
+.look-headline main {
+  counter-reset: section;
+}
+
+.look-headline .section-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'kicker kicker'
+    'title  link';
+  align-items: end;
   justify-items: start;
+  gap: var(--space-3) var(--space-8);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-rule);
   text-align: left;
 }
 
-.look-scrapbook .events {
-  background-color: var(--paper-kraft);
-  background-image: radial-gradient(rgb(90 60 30 / 0.1) 1px, transparent 1.4px);
-  background-size: 9px 9px;
+.look-headline .section-head__mark {
+  display: none;
 }
 
-.look-scrapbook .events .wrap {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-10) clamp(2rem, 6cqi, 5rem);
+.look-headline .section-head__kicker {
+  grid-area: kicker;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.look-scrapbook .events .section-head {
-  grid-column: 1 / -1;
-  margin-block: 0;
+.look-headline .section-head__kicker::before {
+  counter-increment: section;
+  content: counter(section, decimal-leading-zero);
+  color: var(--color-brand);
 }
 
-.look-scrapbook .feature,
-.look-scrapbook .feature + .feature {
-  display: block;
-  max-width: 24rem;
-  margin: 0 auto;
+.look-headline .section-head__title {
+  grid-area: title;
+  line-height: 0.95;
 }
 
-.look-scrapbook .feature + .feature {
-  margin-top: var(--space-10); /* the second page sits a little lower */
+.look-headline .section-head__link {
+  grid-area: link;
+  margin: 0 0 0.35rem;
 }
 
-.look-scrapbook .feature__media {
-  max-width: 19rem;
-  margin: 0 auto var(--space-8);
-}
-
-.look-scrapbook .feature .print { --tilt: -4deg; }
-.look-scrapbook .feature--flip .print { --tilt: 3deg; }
-
-.look-scrapbook .events .print--taped::before,
-.look-scrapbook .events .print--taped::after {
-  background: color-mix(in srgb, var(--red-brand) 55%, transparent);
-}
-
-/* A ruled notebook page with a red margin line. */
-.look-scrapbook .about__sheet {
-  padding-left: clamp(3rem, 9cqi, 6rem);
-  background-image:
-    linear-gradient(90deg, transparent 2.25rem, color-mix(in srgb, var(--red-brand) 40%, transparent) 2.25rem, color-mix(in srgb, var(--red-brand) 40%, transparent) calc(2.25rem + 1px), transparent calc(2.25rem + 1px)),
-    repeating-linear-gradient(transparent 0 1.85rem, var(--color-hairline) 1.85rem calc(1.85rem + 1px));
-  background-size: auto;
-  rotate: 0.8deg;
-}
-
-.look-scrapbook .teams {
-  gap: 0;
-  padding-block: var(--space-4);
-}
-
-.look-scrapbook .team {
-  margin-inline: -0.5rem;
-}
-
-.look-scrapbook .team:nth-child(3n + 1) .team__photo { --tilt: -5deg; }
-.look-scrapbook .team:nth-child(3n + 2) .team__photo { --tilt: 3deg; translate: 0 0.75rem; }
-.look-scrapbook .team:nth-child(3n) .team__photo { --tilt: -1.5deg; translate: 0 -0.25rem; }
-
-.look-scrapbook .team__name {
-  font-family: var(--font-hand);
-  font-size: 1.125rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-@container page (max-width: 70rem) {
-  .look-scrapbook .teams {
-    gap: var(--space-5);
-  }
-
-  .look-scrapbook .team {
-    margin-inline: 0;
-  }
+/* Inside the about card the heading is already framed: no hairline. */
+.look-headline .about .section-head {
+  grid-template-areas:
+    'kicker'
+    'title';
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 @container page (max-width: 44rem) {
-  .look-scrapbook .events .wrap {
+  .look-headline .section-head {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'kicker'
+      'title'
+      'link';
   }
 
-  .look-scrapbook .feature + .feature {
-    margin-top: 0;
+  .look-headline .section-head__link {
+    margin: 0;
   }
 }
 
