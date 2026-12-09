@@ -206,7 +206,7 @@
 
 .tassel,
 .tassel__swing {
-  transform-origin: 40% 4.14%; /* the bead it hangs from */
+  transform-origin: 40% 3.8%; /* the bead it hangs from (12 of 316 down the drawing) */
 }
 
 .tassel {
@@ -243,10 +243,11 @@
 .tassel__weave { fill: none; stroke: var(--red-thread); }
 .tassel__bead { fill: var(--gold-450); }
 .tassel__bead--top { stroke: var(--gold-700); }
-/* The tassel under the knot shares the fan tassel's reds: two tones of strand. */
-.tassel__cap { fill: var(--tassel-red-dark); }
-.tassel__strand { fill: none; stroke: var(--tassel-red); }
-.tassel__strand--dark { stroke: var(--tassel-red-dark); }
+/* The tassel under the knot: a gold cap like the fan tassel's, and long slim
+   strands running from the knot's red into the fan tassel's darker red. */
+.tassel__cap { fill: var(--gold-450); stroke: var(--gold-700); stroke-linejoin: round; }
+.tassel__band { fill: none; stroke: var(--gold-700); }
+.tassel__strand { fill: none; stroke: url(#tassel-fade); }
 
 /* ---- Loose pieces around the envelope ---- */
 
@@ -326,6 +327,7 @@
 
 .mail__fan {
   --fold: -60.8deg; /* folds in on itself to the left: the leftmost pleat stays put */
+  --dur-fold: 0.5s;  /* the fold in; scripts/fan.js opens it again right after */
   transition:
     transform var(--dur-drift) var(--ease-calm) 0.15s,
     translate var(--dur-base) var(--ease-calm);
@@ -362,8 +364,8 @@
 .fan__guard-fill :is(path, circle) { fill: var(--gold-450); stroke: none; }
 .fan__guard { opacity: 0; transition: opacity 0.3s ease-out; }
 .fan__pin { transition: opacity 0.3s ease-out; }
-.mail__fan[aria-pressed='true'] .fan__guard { opacity: 1; transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s; }
-.mail__fan[aria-pressed='true'] .fan__pin { opacity: 0; transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s; }
+.mail__fan.is-folded .fan__guard { opacity: 1; transition: opacity var(--dur-fold) cubic-bezier(0.5, 0, 0.6, 1); }
+.mail__fan.is-folded .fan__pin { opacity: 0; transition: opacity var(--dur-fold) cubic-bezier(0.5, 0, 0.6, 1); }
 
 .fan__rib--edge {
   transition: opacity 0.3s ease-out;
@@ -384,7 +386,7 @@
 .fan__strands { fill: none; stroke: var(--tassel-red-dark); stroke-linecap: round; }
 .fan__band { fill: none; stroke: var(--gold-700); }
 
-.mail__fan[aria-pressed='true'] .fan__tassel {
+.mail__fan.is-folded .fan__tassel {
   transform: rotate(22deg);
 }
 
@@ -399,25 +401,28 @@
 
 /* Folded: the pleats swing in close together; the guard, washer and red at
    the pin fade in as they arrive, and the gold edge lines fade out. */
-.mail__fan[aria-pressed='true'] .fan__pleat {
+/* Gathering speed into the fold and leaving it at speed, so there is no
+   moment where it sits folded; it opens out with the usual settle. */
+.mail__fan.is-folded .fan__pleat {
   transform: rotate(calc(var(--fold) + var(--a) * 0.035));
+  transition: transform var(--dur-fold) cubic-bezier(0.45, 0, 0.85, 0.5);
 }
 
-.mail__fan[aria-pressed='true'] .fan__rib--edge {
+.mail__fan.is-folded .fan__rib--edge {
   opacity: 0;
-  transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s;
+  transition: opacity var(--dur-fold) cubic-bezier(0.5, 0, 0.6, 1);
 }
 
-.mail__fan[aria-pressed='true'] .fan__fold {
+.mail__fan.is-folded .fan__fold {
   opacity: 1;
-  transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s;
+  transition: opacity var(--dur-fold) cubic-bezier(0.5, 0, 0.6, 1);
 }
 
-.mail__fan[aria-pressed='true'] .fan__blossom {
+.mail__fan.is-folded .fan__blossom {
   opacity: 0;
 }
 
-.mail__fan[aria-pressed='false'] .fan__blossom {
+.mail__fan:not(.is-folded) .fan__blossom {
   transition-delay: 0.4s; /* back once the fan is open again */
 }
 
