@@ -61,14 +61,15 @@
     var now = { x: event.clientX, y: event.clientY };
     var dx = last ? now.x - last.x : 0;
     last = now;
-    if (!dx) return;
     var swings = document.querySelectorAll('[data-swing]');
     for (var i = 0; i < swings.length; i++) {
       var r = swings[i].getBoundingClientRect();
       if (!r.width) continue;
       var near = now.x > r.left - REACH && now.x < r.right + REACH &&
         now.y > r.top - REACH / 2 && now.y < r.bottom + REACH;
-      if (!near) continue;
+      // Marked while the pointer is near, so the envelope can hold still.
+      swings[i].classList.toggle('is-near', near);
+      if (!near || !dx) continue;
       var item = itemFor(swings[i]);
       // Pushing it to the right swings the bottom right: a negative turn about the top.
       // Each nudge is capped, so a quick flick of the mouse can't throw it about.

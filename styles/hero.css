@@ -15,7 +15,10 @@
 
 .hero__stage {
   container: stage / inline-size;
-  max-width: var(--page-max);
+  /* Side by side, the scene is 1280 x 690 units: size it to fit the window
+     height under the header too, so the bottom is never cut off. It stops
+     shrinking at 70rem, where the layout would switch to the postcard alone. */
+  max-width: max(70rem, min(var(--page-max), (100svh - var(--header-height) - 1rem) * 1280 / 690));
   margin-inline: auto;
 }
 

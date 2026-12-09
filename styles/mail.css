@@ -17,7 +17,9 @@
   transition: transform 0.55s cubic-bezier(0.2, 0.6, 0.3, 1);
 }
 
-.hero:not(.is-open) .mail__glide:has(.envelope__open:hover) {
+/* The hover nudges stay off while the pointer plays with the knot tassel
+   (scripts/swing.js marks it .is-near), so the envelope holds still. */
+.hero:not(.is-open) .mail__glide:has(.envelope__open:hover):not(:has(.is-near)) {
   transform: translateY(calc(-4 * var(--u))) rotate(-0.3deg);
 }
 
@@ -25,7 +27,7 @@
   transform: translateY(calc(230 * var(--u)));
 }
 
-.hero.is-open .mail__glide:has(.envelope__open:hover) {
+.hero.is-open .mail__glide:has(.envelope__open:hover):not(:has(.is-near)) {
   transform: translateY(calc(225 * var(--u)));
 }
 
@@ -228,7 +230,7 @@
   transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
 }
 
-.hero:not(.is-open) .mail__glide:has(.envelope__open:hover) .tassel__swing {
+.hero:not(.is-open) .mail__glide:has(.envelope__open:hover):not(:has(.is-near)) .tassel__swing {
   transform: rotate(4deg);
 }
 
