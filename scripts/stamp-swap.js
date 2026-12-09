@@ -158,6 +158,17 @@
       { translate: to.translate, rotate: to.rotate, scale: to.scale }
     ], { duration: lift ? 720 : 620, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
     anim.onfinish = anim.oncancel = function () { el.classList.remove('is-flying'); };
+    if (lift && spotName === 'slot') {
+      // Laid on like a real stamp: the left edge touches down first while the
+      // rest is still curled up, then it rolls down flat.
+      el.animate([
+        { transform: 'perspective(420px) rotateY(0deg)', transformOrigin: '0% 55%' },
+        { transform: 'perspective(420px) rotateY(50deg) rotateX(-8deg)', transformOrigin: '0% 55%', offset: 0.5 },
+        { transform: 'perspective(420px) rotateY(32deg) rotateX(-5deg)', transformOrigin: '0% 55%', offset: 0.72 },
+        { transform: 'perspective(420px) rotateY(6deg)', transformOrigin: '0% 55%', offset: 0.9 },
+        { transform: 'perspective(420px) rotateY(0deg)', transformOrigin: '0% 55%' }
+      ], { duration: 720, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+    }
   }
 
   var OFF = 'home:panda'; // beside the box, where the club stamp starts

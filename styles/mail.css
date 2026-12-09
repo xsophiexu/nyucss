@@ -277,6 +277,59 @@
   pointer-events: auto;
 }
 
+/* On arrival a rubber stamper comes down and presses the seal onto the page:
+   the seal's ink appears at the moment of contact. */
+.mail__inkstamp {
+  animation: seal-stamped 2.2s linear 0.5s both;
+}
+
+@keyframes seal-stamped {
+  0%, 40% { opacity: 0; }
+  41% { opacity: 1; filter: saturate(1.35); }
+  100% { opacity: 0.8; filter: none; }
+}
+
+.mail__stamper {
+  position: absolute;
+  left: calc(419 * var(--u)); /* its block covers the seal as it presses */
+  top: calc(-18 * var(--u));
+  z-index: 8;
+  width: calc(150 * var(--u));
+  height: calc(230 * var(--u));
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 calc(8 * var(--u)) calc(8 * var(--u)) rgb(40 20 15 / 0.28));
+  animation: stamper-press 2.2s linear 0.5s both;
+}
+
+.mail__stamper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes stamper-press {
+  0% { opacity: 0; transform: translateY(-120%); animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1); }
+  25% { opacity: 1; transform: translateY(-22%); }
+  34% { transform: translateY(-24%); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  40% { transform: translateY(0); animation-timing-function: ease-out; }
+  45% { transform: translateY(1.5%) scaleY(0.95); }
+  53% { transform: translateY(0) scaleY(1); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  72% { opacity: 1; transform: translateY(-38%); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  100% { opacity: 0; transform: translateY(-130%); }
+}
+
+.stamper__knob { fill: var(--red-signal); }
+.stamper__neck { fill: var(--red-signal-dark); }
+.stamper__band { fill: var(--gold-450); }
+.stamper__block { fill: var(--ink-900); }
+.stamper__rubber { fill: var(--red-signal-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mail__inkstamp { animation: none; }
+  .mail__stamper { display: none; }
+}
+
 .mail__inkstamp.is-inked {
   animation: ink-fresh 1.4s ease-out;
 }
@@ -398,8 +451,17 @@
 .fan__rib { fill: none; stroke: var(--color-gold); }
 .fan__pin { fill: var(--color-gold); }
 
+/* The fan's blossoms draw their lines on as it opens (see the folded rules). */
+@property --blossom-draw {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .fan__blossom {
   color: var(--gold-300);
+  --blossom-dash: 1;
+  --blossom-draw: 0;
   transition: opacity var(--dur-fast) ease;
 }
 
@@ -423,10 +485,14 @@
 
 .mail__fan.is-folded .fan__blossom {
   opacity: 0;
+  --blossom-draw: 1; /* lines undrawn, ready to draw on */
 }
 
+/* Open again: once the pleats are out, the lines draw on. */
 .mail__fan:not(.is-folded) .fan__blossom {
-  transition-delay: 0.4s; /* back once the fan is open again */
+  transition:
+    opacity 0.01s linear 0.4s,
+    --blossom-draw 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.4s;
 }
 
 /* "you've got mail" and its arrow; fades once the envelope is open. */
