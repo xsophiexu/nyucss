@@ -269,6 +269,7 @@
 }
 
 .signup__undo {
+  margin-top: calc(-18 * var(--pc)); /* sits up close under the last line */
   padding: 0;
   border: 0;
   background: none;

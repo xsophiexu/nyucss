@@ -191,12 +191,12 @@
 
     syncButton(form);
 
+    event.preventDefault(); // the card stays on the page: nothing opens elsewhere
+
     if (!blocked) {
       setTimeout(function () { markSent(form); }, 0);
       return;
     }
-
-    event.preventDefault();
 
     var messages = form.querySelector('[data-messages]');
     if (form.dataset.tried && messages) {
