@@ -27,7 +27,7 @@
   min-height: var(--tap-min);
   padding-inline: var(--space-5);
   border: 1px solid var(--color-ink);
-  background: var(--color-surface);
+  background: transparent;
   font-family: var(--font-type);
   font-size: var(--text-sm);
   transition: background var(--dur-fast), color var(--dur-fast);
@@ -247,7 +247,7 @@
 
 /* Everyone else, smaller, on a slightly darker band. */
 .everyone {
-  background: color-mix(in srgb, var(--paper-kraft) 22%, var(--color-bg));
+  padding-top: 0;
 }
 
 .polaroids--all {

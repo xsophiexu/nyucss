@@ -1,5 +1,15 @@
 /* Page basics. Everything is scoped under .nyucss. */
 
+/* The window behind the page is the same paper, so overscrolling on a phone or
+   a short page never shows white. (Tokens live on .nyucss, hence the hex.) */
+html:has(> body.nyucss) {
+  background-color: #EFE6D8;
+}
+
+.nyucss {
+  min-height: 100vh;
+}
+
 .nyucss {
   margin: 0;
   background-color: var(--color-bg);

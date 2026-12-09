@@ -135,6 +135,7 @@
                   </div>
                   <div class="signup__line year-picker" data-year-picker>
                     <span class="signup__label" aria-hidden="true">class of</span>
+                    <span class="year-picker__field">
                     <button class="year-picker__trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="signup-years" aria-label="Graduating year" aria-describedby="signup-year-message" data-year-trigger><span data-year-value>20XX</span></button>
                     <div class="year-picker__list" id="signup-years" role="radiogroup" aria-label="Graduating year" hidden data-year-list>
                       <label class="year-picker__option"><input type="radio" name="year" value="2026"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>2026</label>
@@ -146,6 +147,7 @@
                       <label class="year-picker__option"><input type="radio" name="year" value="alumni"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>alumni</label>
                       <label class="year-picker__option"><input type="radio" name="year" value="other"><svg class="tick-box" viewBox="0 0 18 18" aria-hidden="true"><use href="#i-box"/><use class="tick-box__tick" href="#i-tick"/></svg>other</label>
                     </div>
+                    </span>
                   </div>
 
                   <div class="signup__actions">
@@ -514,7 +516,8 @@
 <section class="section sponsors" aria-labelledby="sponsors-title">
   <div class="wrap">
     <h2 class="sponsors__title" id="sponsors-title">with thanks to our past sponsors</h2>
-    <ul class="sponsors__list">
+    <div class="sponsors__window">
+    <ul class="sponsors__list" data-sponsors>
       <li class="sponsor" role="img" aria-label="MUJI" style="--logo: url('../assets/sponsors/one-color/muji.png'); --w: 5.59rem; --h: 3.64rem"></li>
       <li class="sponsor" role="img" aria-label="HEYTEA" style="--logo: url('../assets/sponsors/one-color/heytea.png'); --w: 11.91rem; --h: 1.70rem"></li>
       <li class="sponsor sponsor--text">Mei Lai Wah</li>
@@ -523,6 +526,7 @@
       <li class="sponsor" role="img" aria-label="Panda Express" style="--logo: url('../assets/sponsors/one-color/panda-express.png'); --w: 4.51rem; --h: 4.51rem"></li>
       <li class="sponsor" role="img" aria-label="Red Bull" style="--logo: url('../assets/sponsors/one-color/red-bull.png'); --w: 9.25rem; --h: 2.20rem"></li>
     </ul>
+    </div>
   </div>
 </section>
 </main>
@@ -553,5 +557,6 @@
 <script src="scripts/year-picker.js" defer></script>
 <script src="scripts/signup.js" defer></script>
 <script src="scripts/mail.js" defer></script>
+<script src="scripts/sponsors.js" defer></script>
 </body>
 </html>
