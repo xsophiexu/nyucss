@@ -105,6 +105,7 @@
   opacity: 0.92;
 }
 
+.postcard:hover .checklist__row--list .checklist__squiggle,
 .checklist__row:hover .checklist__squiggle,
 .checklist__row:focus-visible .checklist__squiggle,
 .postcard.is-sent .checklist__row--list .checklist__squiggle {
@@ -172,7 +173,7 @@
   height: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--color-ink);
+  stroke: var(--color-brand); /* red throughout, drawing in and fading out */
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
