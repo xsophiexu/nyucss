@@ -46,7 +46,8 @@
 /* ---- Big page title: title on the left, words (or a photo) on the right ---- */
 
 .page-hero {
-  padding-bottom: var(--space-10);
+  padding-top: clamp(2rem, 6svh, var(--section-gap));
+  padding-bottom: clamp(1.5rem, 5svh, var(--space-10));
 }
 
 .page-hero__grid {
@@ -64,14 +65,14 @@
 .page-hero__title {
   margin: var(--space-4) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 1.5rem + 8cqi, 7.5rem);
+  font-size: clamp(3rem, min(1.5rem + 8cqi, 13svh), 7.5rem);
   font-weight: 400;
   line-height: 0.88;
   letter-spacing: -0.015em;
 }
 
 .page-hero__title--md {
-  font-size: clamp(2.75rem, 1.4rem + 5.4cqi, 5.75rem);
+  font-size: clamp(2.5rem, min(1.4rem + 5.4cqi, 10svh), 5.75rem);
   line-height: 0.95;
 }
 
@@ -127,6 +128,25 @@
 .say-hello__email:focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 4px;
+}
+
+.page-hero__inline-email {
+  display: none;
+}
+
+.page-hero__inline-email a {
+  color: var(--color-brand);
+  border-bottom: 1px solid currentColor;
+}
+
+@container page (max-width: 36rem) {
+  .page-hero__inline-email {
+    display: inline;
+  }
+
+  .say-hello {
+    display: none;
+  }
 }
 
 @container page (max-width: 48rem) {
@@ -211,12 +231,23 @@
 
 .polaroids--leads {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-10);
+  gap: clamp(1.5rem, 3cqi, 2.5rem);
+}
+
+/* On a wide but short screen the square photos would push the names below the
+   fold, so the photo gets shorter (cropped) instead. */
+.polaroids--leads img {
+  max-height: max(11rem, calc(100svh - 24rem));
+  object-position: center 30%;
+}
+
+.polaroids--leads .polaroid__name {
+  font-size: clamp(1.375rem, 0.9rem + 1.3cqi, 1.875rem);
 }
 
 /* Everyone else, smaller, on a slightly darker band. */
 .everyone {
-  background: color-mix(in srgb, var(--paper-kraft) 55%, var(--color-bg));
+  background: color-mix(in srgb, var(--paper-kraft) 22%, var(--color-bg));
 }
 
 .polaroids--all {
@@ -281,7 +312,11 @@
   margin-top: var(--space-10);
 }
 
-.night__top > .polaroid { --tilt: -1.5deg; }
+.night__top > .polaroid {
+  --tilt: -1.5deg;
+  align-self: start;
+  margin-top: var(--space-8);
+}
 
 .night__stack {
   display: grid;
@@ -307,6 +342,10 @@
   .night__top {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-8);
+  }
+
+  .night__top > .polaroid {
+    margin-top: 0;
   }
 
   .night__row {
