@@ -239,11 +239,16 @@
   filter: drop-shadow(0 6px 6px rgb(60 10 15 / 0.35));
 }
 
+/* Dressed like the fan's tassel: gold string and fittings, a red knot, and a
+   full red skirt with darker strands. */
+.tassel__string { fill: none; stroke: var(--color-gold); }
 .tassel__cord { fill: none; stroke: var(--red-signal); }
 .tassel__weave { fill: none; stroke: var(--red-thread); }
-.tassel__bead { fill: var(--gold-450); }
-.tassel__bead--top { stroke: var(--gold-700); }
-.tassel__cap { fill: var(--red-signal); }
+.tassel__bead { fill: var(--gold-450); stroke: var(--gold-700); }
+.tassel__cap { fill: var(--gold-450); stroke: var(--gold-700); stroke-linejoin: round; }
+.tassel__band { fill: none; stroke: var(--gold-700); }
+.tassel__skirt { fill: var(--red-signal); }
+.tassel__strands { fill: none; stroke: var(--red-signal-dark); }
 
 /* ---- Loose pieces around the envelope ---- */
 
@@ -341,9 +346,8 @@
     opacity 0s linear 0s;
 }
 
-/* The folded fan (design A3): the pleats close up tight, the gold arc still
-   crossing where it sits on the open fan, a slim gold guard down the right,
-   red filled out near the pin and a small washer. Hidden while open. */
+/* The folded fan: the pleats close up tight, the gold arc still crossing where
+   it sits on the open fan, red filled out near the pin. Hidden while open. */
 .fan__fold {
   transform-box: view-box;
   transform-origin: 50px 92px;
@@ -353,16 +357,18 @@
 }
 
 .fan__body { fill: var(--color-brand); }
-/* The folded fan's gold frame: a straight bar over the pleat tips, a hairline
-   down the left, and the guard on the right widening into the red as it meets
-   a small pin. Drawn twice so it outlines as one piece: outline, then fill. */
-.fan__frame-line :is(path, circle) { fill: var(--gold-450); stroke: var(--gold-700); stroke-width: 0.7; stroke-linejoin: round; }
-.fan__frame-fill :is(path, circle) { fill: var(--gold-450); stroke: none; }
-.fan__pin { transition: opacity 0.12s linear; }
-.mail__fan[aria-pressed='true'] .fan__pin { opacity: 0; transition: opacity 0.2s linear 0.5s; }
+/* The gold guard rides on the last pleat, so it swings into place with the
+   fold and grows in as it goes; at the foot it widens into the red and meets a
+   small pin. Drawn twice so it outlines as one piece: outline, then fill. */
+.fan__guard-line :is(path, circle) { fill: var(--gold-450); stroke: var(--gold-700); stroke-width: 0.7; stroke-linejoin: round; }
+.fan__guard-fill :is(path, circle) { fill: var(--gold-450); stroke: none; }
+.fan__guard { opacity: 0; transition: opacity 0.3s ease-out; }
+.fan__pin { transition: opacity 0.3s ease-out; }
+.mail__fan[aria-pressed='true'] .fan__guard { opacity: 1; transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s; }
+.mail__fan[aria-pressed='true'] .fan__pin { opacity: 0; transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s; }
 
 .fan__rib--edge {
-  transition: opacity 0.2s linear;
+  transition: opacity 0.3s ease-out;
 }
 
 /* A small tassel hangs from the pin. */
@@ -401,12 +407,12 @@
 
 .mail__fan[aria-pressed='true'] .fan__rib--edge {
   opacity: 0;
-  transition-delay: 0.45s;
+  transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s;
 }
 
 .mail__fan[aria-pressed='true'] .fan__fold {
   opacity: 1;
-  transition: opacity 0.2s linear 0.5s;
+  transition: opacity var(--dur-glide) cubic-bezier(0.5, 0, 0.6, 1) 0.05s;
 }
 
 .mail__fan[aria-pressed='true'] .fan__blossom {
