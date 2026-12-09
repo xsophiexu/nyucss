@@ -353,8 +353,13 @@
 }
 
 .fan__body { fill: var(--color-brand); }
-.fan__guard { fill: var(--gold-450); stroke: var(--gold-700); stroke-linejoin: round; }
-.fan__washer { fill: var(--color-gold); stroke: var(--gold-700); stroke-width: 0.4; }
+/* The folded fan's gold frame: a straight bar over the pleat tips, a hairline
+   down the left, and the guard on the right widening into the red as it meets
+   a small pin. Drawn twice so it outlines as one piece: outline, then fill. */
+.fan__frame-line :is(path, circle) { fill: var(--gold-450); stroke: var(--gold-700); stroke-width: 0.7; stroke-linejoin: round; }
+.fan__frame-fill :is(path, circle) { fill: var(--gold-450); stroke: none; }
+.fan__pin { transition: opacity 0.12s linear; }
+.mail__fan[aria-pressed='true'] .fan__pin { opacity: 0; transition: opacity 0.2s linear 0.5s; }
 
 .fan__rib--edge {
   transition: opacity 0.2s linear;
@@ -371,7 +376,9 @@
 .fan__cord { fill: none; stroke: var(--color-gold); stroke-linecap: round; }
 .fan__knot { fill: var(--color-brand); stroke: var(--color-gold); stroke-width: 0.5; }
 .fan__cap { fill: var(--color-gold); }
-.fan__strands { fill: none; stroke: var(--color-brand); stroke-linecap: round; }
+.fan__skirt { fill: var(--color-brand); }
+.fan__strands { fill: none; stroke: var(--red-brand-dark); stroke-linecap: round; }
+.fan__band { fill: none; stroke: var(--gold-700); }
 
 .mail__fan[aria-pressed='true'] .fan__tassel {
   transform: rotate(22deg);
