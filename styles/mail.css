@@ -293,8 +293,8 @@
    pleats together on the pin, another click opens them again. */
 .mail__fan {
   position: absolute;
-  left: calc(-60 * var(--u));
-  top: calc(499.2 * var(--u));
+  left: calc(-80 * var(--u));
+  top: calc(482 * var(--u));
   z-index: 7;
   width: calc(207 * var(--u));
   padding: 0;
