@@ -277,64 +277,6 @@
   pointer-events: auto;
 }
 
-/* On arrival a rubber stamper comes down and presses the seal onto the page:
-   the seal's ink appears at the moment of contact. */
-.mail__inkstamp {
-  animation: seal-stamped 2.2s linear 0.5s both;
-}
-
-@keyframes seal-stamped {
-  0%, 40% { opacity: 0; }
-  41% { opacity: 1; filter: saturate(1.35); }
-  100% { opacity: 0.8; filter: none; }
-}
-
-.mail__stamper {
-  position: absolute;
-  left: calc(419 * var(--u)); /* its block covers the seal as it presses */
-  top: calc(62 * var(--u));
-  z-index: 8;
-  width: calc(150 * var(--u));
-  height: calc(162 * var(--u));
-  pointer-events: none;
-  transform-origin: 50% 50%;
-  filter: drop-shadow(0 calc(10 * var(--u)) calc(10 * var(--u)) rgb(40 20 15 / 0.3));
-  animation: stamper-press 2.2s linear 0.5s both;
-}
-
-.mail__stamper svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Seen from above: it swings in from the side at an angle, held up off the
-   page (larger, a wider shadow), squares up, presses down, lifts and swings
-   back out the way it came. */
-@keyframes stamper-press {
-  0% { opacity: 0; transform: translate(120%, -10%) rotate(28deg) scale(1.18); animation-timing-function: cubic-bezier(0.2, 0.6, 0.3, 1); }
-  26% { opacity: 1; transform: translate(2%, -3%) rotate(-4deg) scale(1.14); }
-  34% { transform: translate(0, -2%) rotate(0deg) scale(1.13); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
-  40% { transform: translate(0, 0) rotate(0deg) scale(1); animation-timing-function: ease-out; }
-  45% { transform: translate(0, 0) scale(0.97); }
-  53% { transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
-  70% { opacity: 1; transform: translate(0, -3%) rotate(-3deg) scale(1.14); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
-  100% { opacity: 0; transform: translate(120%, -8%) rotate(24deg) scale(1.18); }
-}
-
-.stamper__knob { fill: var(--red-signal); }
-.stamper__neck { fill: var(--red-signal-dark); }
-.stamper__shine { fill: rgb(255 255 255 / 0.28); }
-.stamper__block { fill: var(--ink-800); }
-.stamper__inlay { fill: none; stroke: var(--gold-450); stroke-width: 2; }
-.stamper__side { fill: var(--ink-900); }
-.stamper__rubber { fill: var(--red-signal-dark); }
-
-@media (prefers-reduced-motion: reduce) {
-  .mail__inkstamp { animation: none; }
-  .mail__stamper { display: none; }
-}
-
 .mail__inkstamp.is-inked {
   animation: ink-fresh 1.4s ease-out;
 }

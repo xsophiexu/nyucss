@@ -70,14 +70,14 @@
 }
 
 .hero__stamp--blossom {
-  left: calc(100% - 150 * var(--pc));
+  left: calc(80 * var(--pc));
   bottom: calc(-56 * var(--pc));
   z-index: 3;
   rotate: -12deg;
 }
 
 .hero__stamp--lantern {
-  left: calc(100% - 100 * var(--pc));
+  left: calc(130 * var(--pc));
   bottom: calc(-76 * var(--pc));
   z-index: 2;
   rotate: 6deg;
@@ -143,20 +143,15 @@
     width: auto;
   }
 
-  /* Loose stamps at the postcard's bottom right, short of the fan; the coins
-     sit over at the left. */
-  .hero__stamp--blossom { left: calc(330 * var(--pc)); }
-  .hero__stamp--lantern { left: calc(380 * var(--pc)); }
-
   .hero__coin { display: block; }
 
   .hero__coin--large {
-    left: calc(60 * var(--pc));
-    top: calc(100% + 40 * var(--pc));
+    left: calc(415 * var(--pc));
+    top: calc(100% + 123 * var(--pc));
   }
 
   .hero__coin--small {
-    left: calc(94 * var(--pc));
-    top: calc(100% + 68 * var(--pc));
+    left: calc(449 * var(--pc));
+    top: calc(100% + 151 * var(--pc));
   }
 }
